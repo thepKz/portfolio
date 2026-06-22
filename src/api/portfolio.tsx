@@ -17,7 +17,7 @@ import psc1 from "../images/portfolio-single/portfolio-sc-img-1.jpg";
 import psm1 from "../images/portfolio-single/portfolio-sm-img-1.jpg";
 
 
-
+// 12312
 // hi
 export interface PortfolioItem {
   id: number;
