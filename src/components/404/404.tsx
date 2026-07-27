@@ -1,7 +1,9 @@
 import React, { useEffect } from "react";
 import { Link } from 'react-router-dom'
-import erimg from '../../images/404.png'
 import arrow from '../../images/arrow-2.svg'
+import { sections } from '../../config/media'
+
+const erimg = sections.notFound
 
 
 const Error: React.FC = () => {
@@ -21,7 +23,12 @@ const Error: React.FC = () => {
                     <div className="col col-xs-12">
                         <div className="content clearfix">
                             <div className="error-img">
-                                <img src={erimg} alt="" />
+                                <img
+                                    src={erimg.src}
+                                    width={erimg.width}
+                                    height={erimg.height}
+                                    alt={erimg.alt}
+                                />
                             </div>
                             <div className="error-message">
                                 <h3>Rất tiếc, không tìm thấy trang!</h3>

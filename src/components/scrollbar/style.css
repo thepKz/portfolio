@@ -1,32 +1,87 @@
-ul.smothscroll {
-    position: fixed;
-    bottom: 25px;
-    right:30px;
-    list-style: none;
-    z-index: 99;
-}
-ul.smothscroll button {
-    background-color: rgba(43, 46, 51, 0.8);
-    width: 45px;
-    height: 45px;
-    line-height: 45px;
-    border-radius:50%;
-    display: block;
-    text-align: center;
-    color: #fff;
-    background-size: 200%,1px;
-    background-position: 0;
-    border: 2px solid #2B2E33;
-}
-ul.smothscroll button:hover {
-    background-color:#2B2E33;
-    color: #fff;
+/* Values are duplicated from sass/helpers/_variables.scss because this file is
+   plain CSS imported by the component (which is how it gets code-split into its
+   own chunk). $ink #2B2E33, $paper #F5F6F7, $accent #0B4DE3. */
+.scroll-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 99;
+
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+
+  background: #f5f6f7;
+  color: #2b2e33;
+  border: 1px solid #2b2e33;
+  border-radius: 0;
+
+  /* Hidden state. pointer-events is what actually stops it swallowing clicks
+     over the hero; opacity alone would leave an invisible 48px target there. */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    visibility 0s linear 0.35s;
 }
 
-@media(max-width:767px){
-    ul.smothscroll button {
-        width: 30px;
-        height: 30px;
-        line-height: 25px;
-    }
+.scroll-top.is-shown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition:
+    opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    visibility 0s;
+}
+
+.scroll-top:hover,
+.scroll-top:focus-visible {
+  background: #2b2e33;
+  color: #f5f6f7;
+}
+
+/* #0B4DE3 on the #F5F6F7 ground measures 6.09:1, so the ring is legible on the
+   unhovered button; on hover the ground goes to ink and the offset keeps the
+   ring on paper rather than on the ink fill. */
+.scroll-top:focus-visible {
+  outline: 2px solid #0b4de3;
+  outline-offset: 2px;
+}
+
+.scroll-top svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .scroll-top {
+    width: 40px;
+    height: 40px;
+    bottom: 18px;
+    right: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-top {
+    transition: opacity 0.01ms, visibility 0s linear 0.01ms;
+    transform: none;
+  }
+  .scroll-top.is-shown {
+    transition: opacity 0.01ms, visibility 0s;
+    transform: none;
+  }
 }

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 446 578" role="img" aria-labelledby="p09t p09d" preserveAspectRatio="xMidYMid meet">
+  <title id="p09t">Open to work — contact poster</title>
+  <desc id="p09d">A dark portrait poster. The words open, to and work are stacked tight and left aligned across most of the height, with a rule running out from the short middle line. Beneath a hairline sit the small letter-spaced lines Ha Noi Viet Nam and remote worldwide, next to a downward arrow drawn as vector shapes.</desc>
+
+  <rect x="0" y="0" width="446" height="578" fill="#1B1B1B"/>
+
+  <!-- 12 column modular grid: origin 30, column 23, gutter 10.
+       The field starts at 104, not 60: the masthead band above it (rule at 52,
+       the AVAILABLE FOR NEW PROJECTS label on the 74 baseline, the white index
+       square through 93) is a header, not part of the column field. Run the
+       columns up to 60 and they cross that label in its own #6D7177 — same ink,
+       same weight, so the words are struck through and stop reading. -->
+  <g stroke="#6D7177" stroke-width="1" fill="none">
+    <path d="M30 104V520M63 104V520M96 104V520M129 104V520M162 104V520M195 104V520M228 104V520"/>
+    <path d="M261 104V520M294 104V520M327 104V520M360 104V520M393 104V520M416 104V520"/>
+  </g>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+
+    <!-- masthead -->
+    <text x="30" y="38" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">CONTACT</text>
+    <text x="416" y="38" font-size="9" letter-spacing="0.08em" fill="#F5F6F7" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">09 / CONTACT</text>
+    <line x1="30" y1="52" x2="416" y2="52" stroke="#F5F6F7" stroke-width="1"/>
+    <text x="30" y="74" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">AVAILABLE FOR NEW PROJECTS</text>
+    <rect x="393" y="70" width="23" height="23" fill="#F5F6F7"/>
+
+    <!-- word block -->
+    <g font-size="120" font-weight="700" letter-spacing="0" fill="#F5F6F7">
+      <text x="30" y="178">OPEN</text>
+      <text x="30" y="284">TO</text>
+      <text x="30" y="390">WORK</text>
+    </g>
+    <line x1="212" y1="242" x2="416" y2="242" stroke="#6D7177" stroke-width="1"/>
+
+    <!-- hairline and locations -->
+    <line x1="30" y1="424" x2="416" y2="424" stroke="#F5F6F7" stroke-width="1"/>
+    <text x="30" y="452" font-size="12" font-weight="700" letter-spacing="0.08em" fill="#F5F6F7">HA NOI · VIET NAM</text>
+    <text x="30" y="476" font-size="12" font-weight="700" letter-spacing="0.08em" fill="#6D7177">REMOTE · WORLDWIDE</text>
+
+    <!-- arrow drawn as vector shapes -->
+    <rect x="389" y="440" width="6" height="46" fill="#F5F6F7"/>
+    <polygon points="392,506 374,480 410,480" fill="#F5F6F7"/>
+
+    <!-- footer -->
+    <line x1="30" y1="528" x2="416" y2="528" stroke="#6D7177" stroke-width="1"/>
+    <text x="30" y="550" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">GET IN TOUCH</text>
+  </g>
+</svg>

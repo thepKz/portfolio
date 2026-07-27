@@ -4,14 +4,15 @@
 /* 3.1 Hero Static Section */
 .wpo-hero-static {
     position: relative;
-    overflow: visible; // cho phép ảnh MacBook trồi lên đè header
-    padding: 200px 0;
-    padding-top: 250px;
-    
+    overflow: visible;
+    // The photograph no longer overlaps the header, so the hero does not need
+    // to reserve 250px of clearance above the meta band.
+    padding: 110px 0 120px;
+    padding-top: 128px;
 
     @media(max-width:991px) {
         padding: 95px 0;
-        padding-top: 150px;
+        padding-top: 140px;
     }
 
     @media(max-width:575px) {
@@ -82,9 +83,16 @@
                 }
             }
 
+            /* Crop marks have to ENCLOSE the mark, not cross it. The h1 runs at
+               `line-height: 82%`, so its box is shorter than the glyphs it
+               holds and the descender of "Minthep" spills roughly 0.14em past
+               the bottom edge — at `bottom: 60px` the lower pair cut straight
+               through the lower third of the wordmark. The offset tracks the
+               type because the type is fluid; the marks are hidden under 992px
+               anyway, and `.hero-foot`'s rule sits well clear below. */
             .line-s3 {
                 position: absolute;
-                bottom: 60px;
+                bottom: calc(-1 * clamp(14px, 3.6vw, 54px));
                 left: -20px;
 
                 @media(max-width:1500px) {
@@ -98,7 +106,7 @@
 
             .line-s4 {
                 position: absolute;
-                bottom: 60px;
+                bottom: calc(-1 * clamp(14px, 3.6vw, 54px));
                 right: -20px;
 
                 @media(max-width:1500px) {
@@ -111,42 +119,71 @@
             }
         }
 
+        /* The photograph used to be absolutely positioned dead centre at
+           z-index 1001, so it sat on top of the wordmark (only "Min" survived
+           at 1440px), covered the status cell of the meta band, and floated
+           over the sticky header. It is a grid cell now: the mark reads whole,
+           and the plate is a counterweight in the right-hand columns. */
+        .hero-foot {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            /* Both modules open on the same rule, so the foot reads as one
+               datum line across the sheet. Bottom-aligning them instead left
+               ~320px of dead air under the mark. */
+            align-items: start;
+            column-gap: 24px;
+            /* The mark is set at line-height 82%, so the "p" descender spills
+               well below the h1 box. This clearance is measured against the
+               glyph, not the box. */
+            margin-top: clamp(48px, 7vw, 108px);
+
+            @media(max-width:767px) {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                row-gap: 40px;
+            }
+        }
+
+        .hero-foot-actions {
+            grid-column: 1 / span 6;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            border-top: 1px solid $text-color;
+
+            @media(max-width:767px) {
+                grid-column: 1 / span 6;
+                order: 2;
+            }
+        }
+
         .hero-image {
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1001; // nổi lên trên header (sticky z-index 999)
+            grid-column: 10 / span 3;
+            position: relative;
+            z-index: 3; // above the hairline field, below the header (999)
+            margin: 0;
+            border-top: 1px solid $text-color;
+            padding-top: 14px;
+
+            @media(max-width:767px) {
+                grid-column: 1 / span 4;
+                order: 1;
+            }
 
             img {
-                @media(max-width:1600px) {
-                    width: 100%;
-                    max-width: 550px;
-                }
+                display: block;
+                width: 100%;
+                height: auto; // the width/height attrs alone were squashing it
+            }
 
-                @media(max-width:1399px) {
-                    max-width: 430px;
-                }
-
-                @media(max-width:1199px) {
-                    max-width: 380px;
-                }
-
-                @media(max-width:991px) {
-                    max-width: 320px;
-                }
-
-                @media(max-width:767px) {
-                    max-width: 280px;
-                }
-
-                @media(max-width:575px) {
-                    max-width: 230px;
-                }
-
-                @media(max-width:425px) {
-                    max-width: 170px;
-                }
+            figcaption {
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 10px;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: $dark-gray;
+                margin-top: 10px;
+                padding-top: 9px;
+                border-top: 1px solid $border-color;
             }
         }
     }

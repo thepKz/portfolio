@@ -176,38 +176,51 @@
 }
 
 /* ---- Timeline (experience + education) ---- */
+/* Was a rail-and-bullet timeline: a 2px left rail with ringed circular dots,
+   and entries separated by nothing but 44px of air — two roles at the same
+   company ran together as one block. Rebuilt as a ruled index so it speaks the
+   same language as the skills list and the metrics slab: a hairline per entry,
+   a mono ordinal in its own column, no round shapes anywhere. The ordinal is a
+   CSS counter, so the markup is untouched and both call sites (experience and
+   education) number themselves independently. */
 .resume-timeline {
 	position: relative;
-	padding-left: 28px;
-	border-left: 2px solid $border-color;
-
-	@include media-query(575px) {
-		padding-left: 20px;
-	}
+	padding-left: 0;
+	border-left: 0;
+	border-top: 1px solid $text-color;
+	counter-reset: timeline;
 
 	.timeline-item {
 		position: relative;
-		padding-bottom: 44px;
+		counter-increment: timeline;
+		display: grid;
+		grid-template-columns: 52px minmax(0, 1fr);
+		column-gap: 24px;
+		padding: 22px 0 26px;
+		border-bottom: 1px solid $border-color;
 
-		&:last-child {
-			padding-bottom: 0;
+		@include media-query(575px) {
+			grid-template-columns: 34px minmax(0, 1fr);
+			column-gap: 14px;
+			padding: 18px 0 20px;
+		}
+
+		/* Children are placed explicitly rather than by auto-flow: the ordinal
+		   holds column 1, everything the component renders stacks in column 2. */
+		>* {
+			grid-column: 2;
 		}
 
 		&::before {
-			content: "";
-			position: absolute;
-			left: -36px;
-			top: 6px;
-			width: 14px;
-			height: 14px;
-			border-radius: 50%;
-			background: $theme-primary-color;
-			border: 3px solid $white;
-			box-shadow: 0 0 0 2px $theme-primary-color;
-
-			@include media-query(575px) {
-				left: -28px;
-			}
+			content: counter(timeline, decimal-leading-zero);
+			grid-column: 1;
+			grid-row: 1;
+			font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+			font-size: 10px;
+			letter-spacing: 0.12em;
+			color: $dark-gray;
+			font-variant-numeric: tabular-nums;
+			padding-top: 8px;
 		}
 
 		.timeline-head {
@@ -230,9 +243,10 @@
 		}
 
 		.timeline-date {
-			font-size: 14px;
-			font-weight: 500;
-			color: $text-color-s2;
+			font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+			font-size: 11px;
+			letter-spacing: 0.1em;
+			color: $dark-gray;
 			white-space: nowrap;
 		}
 
@@ -259,15 +273,16 @@
 				line-height: 1.6;
 				color: $text-color;
 
+				/* A rule, not a bead — the same hairline vocabulary as
+				   everything else on the sheet. */
 				&::before {
 					content: "";
 					position: absolute;
 					left: 0;
-					top: 11px;
-					width: 6px;
-					height: 6px;
-					border-radius: 50%;
-					background: $text-color-s2;
+					top: 13px;
+					width: 9px;
+					height: 1px;
+					background: $text-color;
 				}
 			}
 		}
@@ -280,24 +295,29 @@
 	}
 }
 
-/* ---- Certification card ---- */
+/* ---- Certification plate ---- */
+/* Was a 16px-radius card that lifted 4px on hover under a 40px drop shadow —
+   the one piece of stock SaaS chrome left on the page, and the only rounded
+   corner in a sheet built entirely out of straight rules. It is a plate now:
+   an ink rule on top, hairline below, and a hover that shifts the text against
+   a fixed rule rather than floating the whole box off the paper. */
 .cert-card {
-	background: $white;
-	border: 1px solid $border-color;
-	border-radius: 16px;
-	padding: 26px 28px;
+	background: transparent;
+	border: 0;
+	border-top: 1px solid $text-color;
+	border-radius: 0;
+	padding: 20px 0 22px;
 	height: 100%;
-	transition: all .3s ease;
+	transition: padding-left .4s cubic-bezier(0.16, 1, 0.3, 1);
 
 	&:hover {
-		transform: translateY(-4px);
-		box-shadow: 0 16px 40px rgba(43, 46, 51, .08);
+		padding-left: 12px;
 	}
 
 	h3 {
 		font-family: $base-font;
 		font-size: 18px;
-		font-weight: 600;
+		font-weight: 500;
 		line-height: 1.4;
 		color: $heading-color;
 		margin: 0 0 14px;
@@ -307,20 +327,30 @@
 
 	.cert-meta {
 		display: flex;
-		align-items: center;
+		align-items: baseline;
 		justify-content: space-between;
 		flex-wrap: wrap;
 		gap: 6px;
+		padding-top: 12px;
+		border-top: 1px solid $border-color;
 
-		.cert-issuer {
-			font-size: 14px;
-			color: $text-color-s2;
+		.cert-issuer,
+		.cert-date {
+			font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+			font-size: 10px;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+			color: $dark-gray;
 		}
 
 		.cert-date {
-			font-size: 14px;
-			font-weight: 500;
-			color: $theme-primary-color;
+			font-variant-numeric: tabular-nums;
 		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cert-card {
+		transition: none;
 	}
 }

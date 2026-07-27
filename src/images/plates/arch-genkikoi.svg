@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1292 721" role="img" aria-labelledby="p05t p05d" preserveAspectRatio="xMidYMid meet">
+  <title id="p05t">GenKiKoi — veterinary platform architecture plate</title>
+  <desc id="p05d">A Swiss-grid architecture drawing for a koi veterinary platform. A React and TypeScript client tier feeds a REST API core, which fans out to five domain modules: consultation, aquarium inspection, disease treatment, medical record and scheduling. Express and MongoDB form the runtime and data tier, a GitHub Actions marker links to the core, and a mono spec block lists team of four, 2024 September to November, role team lead.</desc>
+
+  <rect x="0" y="0" width="1292" height="721" fill="#F5F6F7"/>
+
+  <!-- 12 column modular grid: origin 64, column 75, gutter 24 -->
+  <g stroke="#D7D8DA" stroke-width="1" fill="none">
+    <path d="M64 150V650M139 150V650M163 150V650M238 150V650M262 150V650M337 150V650M361 150V650M436 150V650"/>
+    <path d="M460 150V650M535 150V650M559 150V650M634 150V650M658 150V650M733 150V650M757 150V650M832 150V650"/>
+    <path d="M856 150V650M931 150V650M955 150V650M1030 150V650M1054 150V650M1129 150V650M1153 150V650M1228 150V650"/>
+  </g>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+
+    <!-- masthead -->
+    <text x="64" y="56" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">PROJECT ARCHITECTURE</text>
+    <text x="1228" y="56" font-size="10" letter-spacing="0.08em" fill="#2B2E33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">05 / GENKIKOI</text>
+    <text x="64" y="102" font-size="34" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">GENKIKOI</text>
+    <text x="1228" y="102" font-size="14" font-weight="700" letter-spacing="0.08em" fill="#6D7177" text-anchor="end">KOI VETERINARY PLATFORM</text>
+    <line x1="64" y1="120" x2="1228" y2="120" stroke="#2B2E33" stroke-width="1"/>
+    <text x="64" y="144" font-size="11" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">REST API CORE · FIVE DOMAIN MODULES · SINGLE DEPLOY</text>
+
+    <!-- tier tags -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.08em" fill="#6D7177">
+      <text x="64" y="172">CLIENT TIER</text>
+      <text x="64" y="292">API TIER</text>
+      <text x="64" y="384">DOMAIN MODULES</text>
+      <text x="64" y="552">RUNTIME · DATA</text>
+      <text x="955" y="172">DELIVERY</text>
+    </g>
+
+    <!-- client tier -->
+    <rect x="64" y="180" width="471" height="56" fill="none" stroke="#2B2E33" stroke-width="1"/>
+    <text x="88" y="216" font-size="18" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">REACT · TYPESCRIPT</text>
+    <text x="511" y="216" font-size="10" letter-spacing="0.08em" fill="#6D7177" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SPA</text>
+
+    <line x1="299" y1="236" x2="299" y2="292" stroke="#2B2E33" stroke-width="1"/>
+    <polygon points="299,300 294,290 304,290" fill="#2B2E33"/>
+    <text x="311" y="272" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">HTTPS · JSON</text>
+
+    <!-- ci marker -->
+    <rect x="955" y="180" width="273" height="56" fill="none" stroke="#6D7177" stroke-width="1"/>
+    <text x="975" y="206" font-size="13" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">GITHUB ACTIONS</text>
+    <text x="975" y="224" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">CI/CD</text>
+    <path d="M1091 236V332H941" fill="none" stroke="#6D7177" stroke-width="1" stroke-dasharray="4 4"/>
+    <polygon points="931,332 941,327 941,337" fill="#6D7177"/>
+
+    <!-- api core -->
+    <rect x="64" y="300" width="867" height="64" fill="none" stroke="#2B2E33" stroke-width="1"/>
+    <rect x="64" y="300" width="8" height="64" fill="#2B2E33"/>
+    <text x="96" y="341" font-size="22" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">REST API CORE</text>
+    <text x="907" y="341" font-size="10" letter-spacing="0.08em" fill="#6D7177" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ROUTES · CONTROLLERS · SERVICES</text>
+
+    <!-- core to modules bus -->
+    <g stroke="#2B2E33" stroke-width="1" fill="none">
+      <path d="M497 364V392"/>
+      <path d="M137 392H857"/>
+      <path d="M137 392V412M317 392V412M497 392V412M677 392V412M857 392V412"/>
+    </g>
+    <g fill="#2B2E33">
+      <polygon points="137,420 132,410 142,410"/>
+      <polygon points="317,420 312,410 322,410"/>
+      <polygon points="497,420 492,410 502,410"/>
+      <polygon points="677,420 672,410 682,410"/>
+      <polygon points="857,420 852,410 862,410"/>
+    </g>
+
+    <!-- five domain modules -->
+    <g stroke="#2B2E33" stroke-width="1" fill="none">
+      <rect x="64" y="420" width="147" height="100"/>
+      <rect x="244" y="420" width="147" height="100"/>
+      <rect x="424" y="420" width="147" height="100"/>
+      <rect x="604" y="420" width="147" height="100"/>
+      <rect x="784" y="420" width="147" height="100"/>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.08em" fill="#6D7177">
+      <text x="80" y="446">M01</text>
+      <text x="260" y="446">M02</text>
+      <text x="440" y="446">M03</text>
+      <text x="620" y="446">M04</text>
+      <text x="800" y="446">M05</text>
+    </g>
+    <g stroke="#D7D8DA" stroke-width="1" fill="none">
+      <path d="M80 460H195M260 460H375M440 460H555M620 460H735M800 460H915"/>
+    </g>
+    <g font-size="13" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">
+      <text x="80" y="492">CONSULTATION</text>
+      <text x="260" y="492">AQUARIUM</text>
+      <text x="260" y="510">INSPECTION</text>
+      <text x="440" y="492">DISEASE</text>
+      <text x="440" y="510">TREATMENT</text>
+      <text x="620" y="492">MEDICAL</text>
+      <text x="620" y="510">RECORD</text>
+      <text x="800" y="492">SCHEDULING</text>
+    </g>
+
+    <!-- modules to runtime bus -->
+    <g stroke="#6D7177" stroke-width="1" fill="none">
+      <path d="M137 520V540M317 520V540M497 520V540M677 520V540M857 520V540"/>
+      <path d="M137 540H857"/>
+      <path d="M272 540V552M722 540V552"/>
+    </g>
+    <g fill="#6D7177">
+      <polygon points="272,560 267,550 277,550"/>
+      <polygon points="722,560 717,550 727,550"/>
+    </g>
+
+    <!-- runtime and data tier -->
+    <g stroke="#2B2E33" stroke-width="1" fill="none">
+      <rect x="64" y="560" width="417" height="56"/>
+      <rect x="514" y="560" width="417" height="56"/>
+    </g>
+    <text x="88" y="595" font-size="18" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">EXPRESS</text>
+    <text x="538" y="595" font-size="18" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">MONGODB</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.08em" fill="#6D7177">
+      <text x="457" y="595" text-anchor="end">NODE RUNTIME</text>
+      <text x="907" y="595" text-anchor="end">DOCUMENT STORE</text>
+    </g>
+
+    <!-- spec block -->
+    <line x1="955" y1="420" x2="1228" y2="420" stroke="#2B2E33" stroke-width="1"/>
+    <text x="955" y="442" font-size="13" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">SPEC</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="0.08em" fill="#2B2E33">
+      <text x="955" y="472">TEAM 4</text>
+      <text x="955" y="496">2024 SEP—NOV</text>
+      <text x="955" y="520">ROLE TEAM LEAD</text>
+    </g>
+
+    <line x1="955" y1="548" x2="1228" y2="548" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="955" y="570" font-size="13" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">STACK</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="0.08em" fill="#6D7177">
+      <text x="955" y="596">REACT · TYPESCRIPT</text>
+      <text x="955" y="616">EXPRESS · NODE</text>
+      <text x="955" y="636">MONGODB</text>
+    </g>
+
+    <!-- footer -->
+    <line x1="64" y1="650" x2="1228" y2="650" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="64" y="676" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">CLIENT → REST API CORE → DOMAIN MODULES → DATA</text>
+    <text x="1228" y="676" font-size="10" letter-spacing="0.08em" fill="#6D7177" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SYSTEM PLATE</text>
+  </g>
+</svg>

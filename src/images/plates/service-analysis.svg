@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 746 473" role="img" aria-labelledby="p04t p04d" preserveAspectRatio="xMidYMid meet">
+  <title id="p04t">Business analysis — swimlane process plate</title>
+  <desc id="p04d">A Swiss-grid swimlane diagram with three hairline lanes labelled stakeholder, bridge SE and dev team. Five square process nodes — requirement, clarify, spec, sprint and review — are linked by right-angle arrows, with a dashed revision loop returning from review to clarify.</desc>
+
+  <rect x="0" y="0" width="746" height="473" fill="#F5F6F7"/>
+
+  <!-- 12 column modular grid -->
+  <g stroke="#D7D8DA" stroke-width="1" fill="none">
+    <path d="M40 108V424M79 108V424M97 108V424M136 108V424M154 108V424M193 108V424M211 108V424M250 108V424"/>
+    <path d="M268 108V424M307 108V424M325 108V424M364 108V424M382 108V424M421 108V424M439 108V424M478 108V424"/>
+    <path d="M496 108V424M535 108V424M553 108V424M592 108V424M610 108V424M649 108V424M667 108V424M706 108V424"/>
+  </g>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+
+    <!-- masthead -->
+    <text x="40" y="44" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SERVICE PLATE</text>
+    <text x="706" y="44" font-size="9" letter-spacing="0.08em" fill="#2B2E33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">04 / ANALYSIS</text>
+    <text x="40" y="78" font-size="23" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">BUSINESS ANALYSIS</text>
+    <line x1="40" y1="94" x2="706" y2="94" stroke="#2B2E33" stroke-width="1"/>
+    <text x="40" y="128" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">REQUIREMENT → CLARIFY → SPEC → SPRINT → REVIEW</text>
+
+    <!-- revision loop, drawn behind the lanes -->
+    <path d="M632 173V146H290V235" fill="none" stroke="#6D7177" stroke-width="1" stroke-dasharray="4 4"/>
+    <polygon points="290,243 285,233 295,233" fill="#6D7177"/>
+    <text x="420" y="138" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">REVISION LOOP</text>
+
+    <!-- lanes -->
+    <g stroke="#2B2E33" stroke-width="1" fill="none">
+      <path d="M40 160H706M40 230H706M40 300H706M40 370H706"/>
+      <path d="M145 160V370"/>
+    </g>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" letter-spacing="0.08em" fill="#6D7177">
+      <text x="48" y="182">L1</text>
+      <text x="48" y="252">L2</text>
+      <text x="48" y="322">L3</text>
+    </g>
+    <g font-size="10" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">
+      <text x="48" y="202">STAKEHOLDER</text>
+      <text x="48" y="272">BRIDGE SE</text>
+      <text x="48" y="342">DEV TEAM</text>
+    </g>
+
+    <!-- flow, orthogonal only -->
+    <g stroke="#2B2E33" stroke-width="1" fill="none">
+      <path d="M176 217V265H260"/>
+      <path d="M312 265H374"/>
+      <path d="M404 287V335H488"/>
+      <path d="M540 335H632V225"/>
+    </g>
+    <g fill="#2B2E33">
+      <polygon points="268,265 258,260 258,270"/>
+      <polygon points="382,265 372,260 372,270"/>
+      <polygon points="496,335 486,330 486,340"/>
+      <polygon points="632,217 627,227 637,227"/>
+    </g>
+
+    <!-- process nodes -->
+    <g stroke="#2B2E33" stroke-width="1" fill="#F5F6F7">
+      <rect x="154" y="173" width="44" height="44"/>
+      <rect x="268" y="243" width="44" height="44"/>
+      <rect x="382" y="243" width="44" height="44"/>
+      <rect x="496" y="313" width="44" height="44"/>
+      <rect x="610" y="173" width="44" height="44"/>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="0.08em" fill="#2B2E33">
+      <text x="164" y="201">01</text>
+      <text x="278" y="271">02</text>
+      <text x="392" y="271">03</text>
+      <text x="506" y="341">04</text>
+      <text x="620" y="201">05</text>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" letter-spacing="0.08em" fill="#2B2E33">
+      <text x="206" y="189">REQUIREMENT</text>
+      <text x="320" y="259">CLARIFY</text>
+      <text x="434" y="259">SPEC</text>
+      <text x="548" y="329">SPRINT</text>
+      <text x="662" y="189">REVIEW</text>
+    </g>
+
+    <!-- legend -->
+    <g stroke="#2B2E33" stroke-width="1" fill="none">
+      <path d="M40 398H70"/>
+    </g>
+    <path d="M154 398H184" fill="none" stroke="#6D7177" stroke-width="1" stroke-dasharray="4 4"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" letter-spacing="0.08em" fill="#6D7177">
+      <text x="78" y="402">FLOW</text>
+      <text x="192" y="402">REVISION</text>
+      <text x="325" y="402">BRIDGE SE OWNS THE SPEC HANDOFF</text>
+    </g>
+
+    <!-- footer -->
+    <line x1="40" y1="424" x2="706" y2="424" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="40" y="444" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">THREE LANES · FIVE STEPS</text>
+    <text x="706" y="444" font-size="9" letter-spacing="0.08em" fill="#6D7177" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SYSTEM PLATE</text>
+  </g>
+</svg>

@@ -1,0 +1,184 @@
+/*--------------------------------------------------------------
+    Metrics index
+    A ruled, tabular list — no cards, no chrome. The rules do the
+    structural work and the numerals carry the hierarchy.
+--------------------------------------------------------------*/
+.wpo-metrics-section {
+    padding: 120px 0;
+    background-color: $body-bg-color;
+    border-top: 1px solid $border-color;
+
+    @include media-query(991px) {
+        padding: 90px 0;
+    }
+
+    @include media-query(767px) {
+        padding: 60px 0;
+    }
+
+    /* ---- head: title left, lede offset right (asymmetric balance) ---- */
+    .metrics-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+        gap: 40px;
+        align-items: end;
+        padding-bottom: 40px;
+
+        @include media-query(991px) {
+            grid-template-columns: 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .wpo-section-title {
+            margin-bottom: 0;
+        }
+    }
+
+    .metrics-lede {
+        font-size: 15px;
+        line-height: 1.7;
+        color: $text-color-s2;
+        margin: 0 0 6px 0;
+        max-width: 34ch;
+
+        @include media-query(991px) {
+            max-width: none;
+        }
+    }
+
+    /* ------------------------------ the ruled index ------------------ */
+    .metrics-index {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid $text-color;
+    }
+
+    .metrics-row {
+        display: grid;
+        grid-template-columns:
+            3.25rem
+            minmax(10rem, 15rem)
+            minmax(0, 1fr)
+            minmax(0, 21rem);
+        align-items: baseline;
+        gap: 24px;
+        padding: 26px 0 22px;
+        border-bottom: 1px solid $border-color;
+        position: relative;
+        transition: background-color 0.25s ease;
+
+        /* A hairline that draws in on hover — the only motion in the list. */
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            width: 0;
+            height: 1px;
+            background-color: $text-color;
+            transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        &:hover::after {
+            width: 100%;
+        }
+
+        @include media-query(1199px) {
+            grid-template-columns: 3rem minmax(8rem, 12rem) minmax(0, 1fr);
+
+            .metrics-note {
+                grid-column: 2 / -1;
+                padding-top: 6px;
+            }
+        }
+
+        @include media-query(767px) {
+            grid-template-columns: 2.5rem 1fr;
+            gap: 6px 16px;
+            padding: 20px 0 18px;
+
+            .metrics-value {
+                grid-column: 2;
+            }
+
+            .metrics-label,
+            .metrics-note {
+                grid-column: 2;
+            }
+        }
+    }
+
+    .metrics-idx {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        color: $dark-gray;
+        align-self: start;
+        padding-top: 8px;
+
+        @include media-query(767px) {
+            grid-row: span 3;
+            padding-top: 6px;
+        }
+    }
+
+    .metrics-value {
+        font-family: $heading-font;
+        font-size: clamp(38px, 4.6vw, 62px);
+        line-height: 0.9;
+        /* The figures are the evidence this whole section exists to present,
+           and they are the largest type on the page — so this is where the
+           accent does the most work for the least ink. Labels and notes stay
+           grey so the numerals are the only thing carrying colour here. */
+        color: $accent;
+        letter-spacing: -0.01em;
+        /* Tabular figures stop the count-up from shifting layout each frame. */
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum" 1;
+        white-space: nowrap;
+    }
+
+    .metrics-suffix {
+        font-size: 0.45em;
+        vertical-align: super;
+        margin-left: 0.1em;
+        color: $mid-gray;
+    }
+
+    /* Non-numeric values sit smaller so they don't outweigh the real figures. */
+    .metrics-literal {
+        font-size: clamp(24px, 2.4vw, 34px);
+        letter-spacing: 0;
+    }
+
+    .metrics-label {
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.45;
+        color: $text-color;
+
+        @include media-query(767px) {
+            font-size: 15px;
+        }
+    }
+
+    .metrics-note {
+        font-size: 13px;
+        line-height: 1.6;
+        color: $text-color-s2;
+
+        @include media-query(767px) {
+            font-size: 12px;
+        }
+    }
+}
+
+/* Visitors who ask for less motion get the numbers, not the animation. */
+@media (prefers-reduced-motion: reduce) {
+    .wpo-metrics-section .metrics-row,
+    .wpo-metrics-section .metrics-row::after {
+        transition: none;
+    }
+}

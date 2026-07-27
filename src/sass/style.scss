@@ -35,9 +35,7 @@ Author: wpoceans
 
 7. Blog Page
 
-8. Blog Single Page
-
-9. 404 Error Page
+8. 404 Error Page
 
 
 ----------------------------------------------------------------*/
@@ -61,7 +59,6 @@ Author: wpoceans
 @import "components/form";
 @import "components/social-links";
 @import "components/page-title";
-@import "components/preloader";
 @import "components/pagination";
 
 // layout
@@ -71,13 +68,17 @@ Author: wpoceans
 
 // components
 @import "components/sticky-header";
+@import "components/swiss-polish";
 
 
 // page
 @import "page/home-default";
+@import "page/metrics";
 @import "page/resume";
 @import "page/_Portfolio-single";
 @import "page/_service-single";
 @import "page/_blog";
-@import "page/_blog-single";
 @import "page/_error-404";
+
+/* Last: the craft layer overrides section, card and hero rules set above. */
+@import "components/wow";

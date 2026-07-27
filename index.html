@@ -2,9 +2,46 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mai Tan Thep (thepKz) — Kỹ sư phần mềm Full-Stack</title>
+
+    <title>Mai Tấn Thép (thepKz) — Kỹ sư phần mềm Full-Stack</title>
+    <meta
+      name="description"
+      content="Kỹ sư phần mềm full-stack tại Hà Nội. Thiết kế, xây dựng và ship sản phẩm thật: web, microservices và mobile. React, Next.js, Spring Boot, Flutter."
+    />
+    <meta name="author" content="Mai Tấn Thép" />
+    <meta name="theme-color" content="#F5F6F7" />
+    <link rel="canonical" href="https://minthep.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="thepKz" />
+    <meta property="og:title" content="Mai Tấn Thép (thepKz) — Kỹ sư phần mềm Full-Stack" />
+    <meta
+      property="og:description"
+      content="Thiết kế, xây dựng và ship sản phẩm thật: web, microservices và mobile."
+    />
+    <meta property="og:url" content="https://minthep.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!--
+      Fonts are linked here rather than @imported from SCSS: a CSS @import is
+      render-blocking and cannot start downloading until the stylesheet itself
+      has arrived, which serialises two round-trips before first paint.
+
+      Only weights that the stylesheets actually use are requested.
+      Anton ships a single weight (400) — asking for 700 would trigger
+      synthetic bold, which smears the letterforms.
+      Poppins was previously loaded as a *fallback* behind Be Vietnam Pro and
+      therefore never rendered a glyph; it has been dropped entirely.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@200;300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap"
+    />
   </head>
   <body>
     <div id="root"></div>

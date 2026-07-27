@@ -51,7 +51,7 @@ const FaqSection: React.FC = () => {
       id: 6,
       question: "Bạn đã làm qua bao nhiêu dự án?",
       answer:
-        "Tôi đã tham gia hơn 30+ dự án lớn nhỏ với khách hàng, từ web, backend tới mobile, cả vai trò solo lẫn dẫn dắt nhóm.",
+        "Bạn có thể xem chi tiết bốn dự án tiêu biểu ở mục Dự án: một nền tảng thú y full-stack, một hệ thống thiện nguyện microservices, một website eSports quy mô lớn và một trang nội dung cá nhân. Tôi đã làm cả vai trò solo lẫn dẫn dắt nhóm bốn người.",
     },
   ];
 

@@ -34,11 +34,25 @@ const useSplitTextAnimation = <T extends HTMLElement>(
       leave: () => void;
     }[] = [];
 
-    const ctx = gsap.context(() => {
+    let cancelled = false;
+    let ctx: ReturnType<typeof gsap.context> | null = null;
 
-      const initSplitText = async (): Promise<void> => {
+    /* StrictMode mounts every effect twice. This used to read
+         gsap.context(() => { (async () => { await document.fonts.ready; … })() })
+       and the await was fatal: gsap.context only records animations created
+       synchronously in its callback, so everything below the await landed
+       outside it. `splits` was likewise still empty when cleanup ran. So the
+       first run's teardown reverted nothing, and both runs went on to split
+       the same nodes and animate them independently.
 
-        await document.fonts.ready;
+       Waiting for the fonts *before* opening the context keeps the whole body
+       synchronous and properly tracked, and `cancelled` stops a run that has
+       already been torn down from building anything at all. */
+    document.fonts.ready.then(() => {
+
+      if (cancelled || !containerRef.current) return;
+
+      ctx = gsap.context(() => {
 
         /* =============================
         SPLITTEXT LINE ANIMATION
@@ -102,16 +116,24 @@ const useSplitTextAnimation = <T extends HTMLElement>(
             gsap.set(split.chars, { opacity: 0, y: -80 });
           }
 
+          /* Anything already on screen when we initialise plays straight away.
+             These splits are only built once `document.fonts.ready` resolves,
+             so the hero masthead's trigger is created with its start line
+             already behind the scroll position; letting it play directly
+             drops that dependency on ScrollTrigger's post-hoc refresh, and
+             the mark reveals on arrival rather than on a scroll event. Below
+             the fold the ScrollTrigger is still the right tool. */
+          const inView = el.getBoundingClientRect().top < window.innerHeight * 0.9;
+
           gsap.to(split.chars, {
             x: 0,
             y: 0,
             opacity: 1,
             duration: 0.6,
             stagger: 0.02,
-            scrollTrigger: {
-              trigger: el,
-              start: "top 90%",
-            },
+            ...(inView
+              ? { delay: 0.1 }
+              : { scrollTrigger: { trigger: el, start: "top 90%" } }),
           });
 
         });
@@ -136,9 +158,7 @@ const useSplitTextAnimation = <T extends HTMLElement>(
           );
 
           if (heroTitle && heroImage) {
-            gsap.set([heroTitle, heroImage, ...heroLines], {
-              willChange: "transform",
-            });
+            const parallaxNodes = [heroTitle, heroImage, ...heroLines];
 
             const titleX = gsap.quickTo(heroTitle, "x", {
               duration: 0.7,
@@ -194,6 +214,38 @@ const useSplitTextAnimation = <T extends HTMLElement>(
               lineX?.(0);
               lineY?.(0);
             };
+
+            /* will-change used to be set once, up front, and never cleared —
+               so six hero nodes held their own compositor layers for the whole
+               life of the page whether or not a pointer ever entered the hero.
+               It is only worth paying for while the parallax is running, and
+               mouseenter is early enough: the hint has to land before the
+               transform, and the first mousemove is a frame later. */
+            let idleCall: gsap.core.Tween | null = null;
+
+            const handleHeroEnter = () => {
+              idleCall?.kill();
+              gsap.set(parallaxNodes, { willChange: "transform" });
+            };
+
+            /* Deferred by a second: the quickTo tweens are still easing back to
+               zero when mouseleave fires, and de-promoting a layer mid-tween is
+               the one thing this hint exists to prevent. */
+            const handleHeroIdle = () => {
+              idleCall?.kill();
+              idleCall = gsap.delayedCall(1, () =>
+                gsap.set(parallaxNodes, { willChange: "auto" })
+              );
+            };
+
+            hero.addEventListener("mouseenter", handleHeroEnter);
+            hero.addEventListener("mouseleave", handleHeroIdle);
+
+            hoverHandlers.push({
+              el: hero,
+              enter: handleHeroEnter,
+              leave: handleHeroIdle,
+            });
 
             hero.addEventListener("mousemove", handleHeroMove);
             hero.addEventListener("mouseleave", handleHeroLeave);
@@ -326,15 +378,14 @@ const useSplitTextAnimation = <T extends HTMLElement>(
 
         });
 
-      };
+      }, containerRef);
 
-      initSplitText();
-
-    }, containerRef);
+    });
 
     return () => {
+      cancelled = true;
       splits.forEach((split) => split.revert());
-      ctx.revert();
+      ctx?.revert();
       if (rafId) cancelAnimationFrame(rafId);
       if (heroRafId) cancelAnimationFrame(heroRafId);
 

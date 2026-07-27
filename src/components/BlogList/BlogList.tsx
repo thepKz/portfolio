@@ -1,6 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { Fade } from "react-awesome-reveal";
+import Reveal from "../Reveal/Reveal";
 import blogs from "../../api/blogs";
 
 const BlogList: React.FC = () => {
@@ -11,11 +10,11 @@ const BlogList: React.FC = () => {
 
       <div className="row">
 
-        {blogs.map((blog, index) => (
+        {blogs.map((blog) => (
 
           <div key={blog.id} className={blog.col}>
 
-            <Fade direction="up" delay={index * 100} triggerOnce>
+            <Reveal>
 
               <div className="blog-card">
 
@@ -35,18 +34,14 @@ const BlogList: React.FC = () => {
                   {/* TEXT */}
                   <div className="blog-text">
 
-                    <ul>
-                      <li>
-                        <Link to={`/blog-single/${blog.slug}`}>
-                          {blog.date} · {blog.readTime}
-                        </Link>
-                      </li>
-                    </ul>
-
                     <h2>
-                      <Link to={`/blog-single/${blog.slug}`}>
+                      <a
+                        href={blog.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         {blog.title}
-                      </Link>
+                      </a>
                     </h2>
 
                     <p>{blog.description}</p>
@@ -57,7 +52,7 @@ const BlogList: React.FC = () => {
 
               </div>
 
-            </Fade>
+            </Reveal>
 
           </div>
 

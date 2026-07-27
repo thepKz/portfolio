@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1292 721" role="img" aria-labelledby="p07t p07d" preserveAspectRatio="xMidYMid meet">
+  <title id="p07t">Black Hole Magic — route map plate</title>
+  <desc id="p07d">A dark Swiss-grid route index for an eSports site migrated to the Next.js 15 App Router. Fourteen cells in two rows of seven hold thirteen numbered routes — home, game, match, team, news, gallery, pricing, contact, FAQ, player, event, shop and blog — with the fourteenth cell left unassigned. A library legend lists GSAP ScrollTrigger, SplitText, Swiper and Turbopack, beside a spec block reading thirteen routes, fifty or more UI modules, team of one.</desc>
+
+  <rect x="0" y="0" width="1292" height="721" fill="#1B1B1B"/>
+
+  <!-- 12 column modular grid -->
+  <g stroke="#6D7177" stroke-width="1" fill="none">
+    <path d="M64 150V650M139 150V650M163 150V650M238 150V650M262 150V650M337 150V650M361 150V650M436 150V650"/>
+    <path d="M460 150V650M535 150V650M559 150V650M634 150V650M658 150V650M733 150V650M757 150V650M832 150V650"/>
+    <path d="M856 150V650M931 150V650M955 150V650M1030 150V650M1054 150V650M1129 150V650M1153 150V650M1228 150V650"/>
+  </g>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+
+    <!-- masthead -->
+    <text x="64" y="56" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">PROJECT ARCHITECTURE</text>
+    <text x="1228" y="56" font-size="10" letter-spacing="0.08em" fill="#F5F6F7" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">07 / BLACK HOLE MAGIC</text>
+    <text x="64" y="102" font-size="34" font-weight="700" letter-spacing="0.08em" fill="#F5F6F7">BLACK HOLE MAGIC</text>
+    <text x="1228" y="102" font-size="14" font-weight="700" letter-spacing="0.08em" fill="#6D7177" text-anchor="end">ESPORTS · NEXT.JS 15 APP ROUTER</text>
+    <line x1="64" y1="120" x2="1228" y2="120" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="64" y="144" font-size="11" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ROUTE MAP · APP ROUTER MIGRATION</text>
+
+    <!-- library legend -->
+    <line x1="64" y1="176" x2="634" y2="176" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="64" y="198" font-size="13" font-weight="700" letter-spacing="0.08em" fill="#F5F6F7">LIBRARIES</text>
+    <g fill="#F5F6F7">
+      <rect x="64" y="216" width="7" height="7"/>
+      <rect x="64" y="238" width="7" height="7"/>
+      <rect x="361" y="216" width="7" height="7"/>
+      <rect x="361" y="238" width="7" height="7"/>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="0.08em" fill="#F5F6F7">
+      <text x="82" y="224">GSAP SCROLLTRIGGER</text>
+      <text x="82" y="246">SPLITTEXT</text>
+      <text x="379" y="224">SWIPER</text>
+      <text x="379" y="246">TURBOPACK</text>
+    </g>
+
+    <!-- spec block -->
+    <line x1="856" y1="176" x2="1228" y2="176" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="856" y="198" font-size="13" font-weight="700" letter-spacing="0.08em" fill="#F5F6F7">SPEC</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="0.08em" fill="#F5F6F7">
+      <text x="856" y="226">ROUTES 13</text>
+      <text x="856" y="252">UI MODULES 50+</text>
+      <text x="856" y="278">TEAM 1</text>
+    </g>
+
+    <text x="64" y="288" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ROUTE INDEX</text>
+
+    <!-- route cells, row one -->
+    <g stroke="#D7D8DA" stroke-width="1" fill="#1B1B1B">
+      <rect x="64" y="300" width="150" height="108"/>
+      <rect x="233" y="300" width="150" height="108"/>
+      <rect x="402" y="300" width="150" height="108"/>
+      <rect x="571" y="300" width="150" height="108"/>
+      <rect x="740" y="300" width="150" height="108"/>
+      <rect x="909" y="300" width="150" height="108"/>
+      <rect x="1078" y="300" width="150" height="108"/>
+    </g>
+    <!-- route cells, row two -->
+    <g stroke="#D7D8DA" stroke-width="1" fill="#1B1B1B">
+      <rect x="64" y="432" width="150" height="108"/>
+      <rect x="233" y="432" width="150" height="108"/>
+      <rect x="402" y="432" width="150" height="108"/>
+      <rect x="571" y="432" width="150" height="108"/>
+      <rect x="740" y="432" width="150" height="108"/>
+      <rect x="909" y="432" width="150" height="108"/>
+    </g>
+    <rect x="1078" y="432" width="150" height="108" fill="#1B1B1B" stroke="#6D7177" stroke-width="1"/>
+
+    <g stroke="#6D7177" stroke-width="1" fill="none">
+      <path d="M78 340H200M247 340H369M416 340H538M585 340H707M754 340H876M923 340H1045M1092 340H1214"/>
+      <path d="M78 472H200M247 472H369M416 472H538M585 472H707M754 472H876M923 472H1045"/>
+    </g>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.08em" fill="#6D7177">
+      <text x="78" y="326">01</text>
+      <text x="247" y="326">02</text>
+      <text x="416" y="326">03</text>
+      <text x="585" y="326">04</text>
+      <text x="754" y="326">05</text>
+      <text x="923" y="326">06</text>
+      <text x="1092" y="326">07</text>
+      <text x="78" y="458">08</text>
+      <text x="247" y="458">09</text>
+      <text x="416" y="458">10</text>
+      <text x="585" y="458">11</text>
+      <text x="754" y="458">12</text>
+      <text x="923" y="458">13</text>
+      <text x="1092" y="458">14</text>
+    </g>
+
+    <g font-size="17" font-weight="700" letter-spacing="0.08em" fill="#F5F6F7">
+      <text x="78" y="376">HOME</text>
+      <text x="247" y="376">GAME</text>
+      <text x="416" y="376">MATCH</text>
+      <text x="585" y="376">TEAM</text>
+      <text x="754" y="376">NEWS</text>
+      <text x="923" y="376">GALLERY</text>
+      <text x="1092" y="376">PRICING</text>
+      <text x="78" y="508">CONTACT</text>
+      <text x="247" y="508">FAQ</text>
+      <text x="416" y="508">PLAYER</text>
+      <text x="585" y="508">EVENT</text>
+      <text x="754" y="508">SHOP</text>
+      <text x="923" y="508">BLOG</text>
+    </g>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.08em" fill="#6D7177">
+      <text x="78" y="396">/</text>
+      <text x="247" y="396">/game</text>
+      <text x="416" y="396">/match</text>
+      <text x="585" y="396">/team</text>
+      <text x="754" y="396">/news</text>
+      <text x="923" y="396">/gallery</text>
+      <text x="1092" y="396">/pricing</text>
+      <text x="78" y="528">/contact</text>
+      <text x="247" y="528">/faq</text>
+      <text x="416" y="528">/player</text>
+      <text x="585" y="528">/event</text>
+      <text x="754" y="528">/shop</text>
+      <text x="923" y="528">/blog</text>
+      <text x="1092" y="508">UNASSIGNED</text>
+    </g>
+
+    <!-- keyline -->
+    <line x1="64" y1="584" x2="1228" y2="584" stroke="#6D7177" stroke-width="1"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.08em" fill="#6D7177">
+      <text x="64" y="608">ROW 1 · ROUTES 01—07</text>
+      <text x="460" y="608">ROW 2 · ROUTES 08—13</text>
+      <text x="856" y="608">CELL 14 UNASSIGNED</text>
+    </g>
+
+    <!-- footer -->
+    <line x1="64" y1="650" x2="1228" y2="650" stroke="#6D7177" stroke-width="1"/>
+    <text x="64" y="676" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">APP ROUTER · SCROLL-DRIVEN MOTION</text>
+    <text x="1228" y="676" font-size="10" letter-spacing="0.08em" fill="#6D7177" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SYSTEM PLATE</text>
+  </g>
+</svg>

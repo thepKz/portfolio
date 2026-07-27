@@ -1,0 +1,409 @@
+/*--------------------------------------------------------------
+    Swiss polish
+    Structural detail the template was missing: a visible grid,
+    poster metadata, ruled hover states, and a scroll rule.
+    Motion is kept deliberately low — rules draw, nothing bounces.
+--------------------------------------------------------------*/
+
+/* ---------------------------------------------- scroll progress rule --- */
+/* The rule carries its OWN ground rather than borrowing the page's.
+   An ink bar over a transparent track disappears entirely once a dark section
+   reaches the top of the viewport — $text-color is literally the ground colour
+   there, so the rule reads as "finished" for the whole lower third of the page.
+   `mix-blend-mode: difference` is the obvious cure and it does not work here:
+   `.scroll-progress` is `position: fixed`, so the compositor promotes it to its
+   own layer and will not blend that layer against the scrolling content. It
+   fails silently — the declaration computes as `difference` and the rendered
+   pixel still comes back the raw colour (measured on both grounds, with the
+   blend on the bar and again on the track). Painting a paper track under an ink
+   bar is deterministic instead: fixed 12.6:1 between the two, no compositing
+   assumptions, and on the dark sections the exposed track reads as a trim rule
+   rather than an artefact. */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 1200;
+    pointer-events: none;
+    background-color: $body-bg-color;
+}
+
+.scroll-progress-bar {
+    height: 100%;
+    width: 100%;
+    /* Accent rather than ink: the bar reports live progress, and it is the one
+       element that must stay readable over BOTH grounds. It keeps the paper
+       track underneath it for exactly that reason — #0B4DE3 sits at 6.09:1 on
+       the track no matter what section is behind. */
+    background-color: $accent;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    will-change: transform;
+}
+
+/* ------------------------------------------------- hero poster meta ---- */
+.wpo-hero-static {
+
+    .hero-meta {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        margin: 0 0 clamp(28px, 5vw, 64px) 0;
+        padding: 0;
+        border-top: 1px solid $text-color;
+        border-bottom: 1px solid $border-color;
+
+        /* The hero photograph is absolutely positioned over this band. Without
+           a stacking context of its own the middle two cells disappear behind
+           it — the status line, which is the one cell a recruiter looks for. */
+        position: relative;
+        z-index: 2;
+        background-color: $body-bg-color;
+
+        @media (max-width: 767px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .hero-meta-cell {
+        padding: 14px 20px 13px;
+        border-left: 1px solid $border-color;
+
+        &:first-child {
+            border-left: 0;
+            padding-left: 0;
+        }
+
+        @media (max-width: 767px) {
+            padding: 11px 14px 10px;
+
+            &:nth-child(odd) {
+                border-left: 0;
+                padding-left: 0;
+            }
+
+            &:nth-child(n + 3) {
+                border-top: 1px solid $border-color;
+            }
+        }
+
+        dt {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: $dark-gray;
+            margin: 0 0 5px 0;
+        }
+
+        dd {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.35;
+            color: $text-color;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            @media (max-width: 767px) {
+                font-size: 12px;
+            }
+        }
+    }
+
+    /* Solid, not pulsing — a status mark, not a notification. Accent because
+       "available for work" is the one live fact in the hero; a 6px dot is also
+       the smallest possible dose of colour, which is the point. */
+    .hero-status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: $accent;
+        flex: none;
+    }
+
+    /* --------------------------------------- hairline column field ---- */
+    .hero-content {
+        position: relative;
+    }
+
+    .hero-grid-field {
+        position: absolute;
+        inset: -8% 0 -8% 0;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        pointer-events: none;
+        z-index: 0;
+
+        span {
+            border-left: 1px solid $border-color;
+            opacity: 0.55;
+
+            &:first-child {
+                border-left: 0;
+            }
+        }
+
+        @media (max-width: 767px) {
+            grid-template-columns: repeat(6, 1fr);
+            opacity: 0.7;
+        }
+    }
+
+    /* Keep the wordmark and its rules above the field. */
+    .hero-content > h1,
+    .hero-content > [class^="line-s"] {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* ------------------------------------------- poster foot actions --- */
+    /* The hero had no call to action at all — you landed on a wordmark with
+       nowhere to go. Two ruled links, numbered like the nav, so they read as
+       part of the same index rather than as buttons bolted on. */
+    .hero-action {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        width: 100%;
+        padding: 15px 0 14px;
+        border-bottom: 1px solid $border-color;
+        color: $text-color;
+        text-decoration: none;
+        transition: padding-left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+        &:hover,
+        &:focus-visible {
+            padding-left: 12px;
+        }
+    }
+
+    .hero-action-idx {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        color: $dark-gray;
+        flex: none;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .hero-action-label {
+        font-size: clamp(20px, 2.4vw, 30px);
+        font-weight: 500;
+        line-height: 1.15;
+    }
+
+    /* The arrow is drawn, not typed — no icon font is loaded any more. */
+    .hero-action::after {
+        content: "";
+        width: 22px;
+        height: 9px;
+        margin-left: auto;
+        align-self: center;
+        flex: none;
+        background-color: currentColor;
+        clip-path: polygon(0 42%, 74% 42%, 74% 0, 100% 50%, 74% 100%, 74% 58%, 0 58%);
+        transform: translateX(0);
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-action:hover::after,
+    .hero-action:focus-visible::after {
+        transform: translateX(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wpo-hero-static .hero-action,
+    .wpo-hero-static .hero-action::after {
+        transition: none;
+    }
+}
+
+/* --------------------------------------------- numbered index nav ------ */
+/* `#navbar` has to be in the selector: the template styles these anchors as
+   `.wpo-site-header #navbar > ul > li > a`, and that ID makes it (1,2,1). A
+   plain `.wpo-site-header .navigation-holder .menu-link` is (0,3,0), so its
+   `display: inline-flex` lost to the template's `display: block` regardless of
+   import order — which silently voided the `gap` below (gap does nothing on a
+   block box) and ran every item together as "01Giới thiệu". */
+.wpo-site-header #navbar.navigation-holder {
+
+    .menu-link {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 6px;
+        position: relative;
+    }
+
+    /* The ordinal is the quiet half of the pair — it sets the index without
+       competing with the label. */
+    .menu-num {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 9px;
+        letter-spacing: 0.06em;
+        color: $dark-gray;
+        transform: translateY(-0.55em);
+        transition: color 0.25s ease;
+    }
+
+    .menu-label {
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 1px;
+            background-color: currentColor;
+            transform: scaleX(0);
+            transform-origin: 0 50%;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    }
+
+    .menu-link:hover .menu-label::after,
+    .menu-link:focus-visible .menu-label::after,
+    .menu-link.is-active .menu-label::after {
+        transform: scaleX(1);
+    }
+
+    /* Hover and active both draw the same rule, so without a colour difference
+       the nav cannot say "you are here" versus "your cursor is here". The
+       accent separates them: hovering draws an ink rule, the section you are
+       actually in draws a blue one and lights its ordinal. The label itself
+       stays ink — it is the only text here and it keeps its 12.59:1. */
+    .menu-link.is-active {
+        .menu-num {
+            color: $accent;
+        }
+
+        .menu-label::after {
+            background-color: $accent;
+            height: 2px;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wpo-site-header .navigation-holder .menu-label::after {
+        transition: none;
+    }
+}
+
+/* ------------------------------------------------ ruled link hovers ---- */
+/* An underline that draws from the left rather than appearing at once. */
+.swiss-underline,
+.wpo-metrics-section a,
+.wpo-about-section a {
+    position: relative;
+    display: inline-block;
+    color: inherit;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -2px;
+        width: 100%;
+        height: 1px;
+        background-color: currentColor;
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+        transform: scaleX(1);
+    }
+}
+
+/* ------------------------------------------------- focus visibility ---- */
+/* The template had no visible focus state anywhere — keyboard users were
+   navigating blind. A 2px ink outline is legible on both paper and dark. */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid $text-color;
+    outline-offset: 3px;
+}
+
+/* --------------------------------------------------- tabular numerals -- */
+/* Any figure that sits in a column should align on the decimal. */
+.wpo-metrics-section .metrics-value,
+.wpo-metrics-section .metrics-idx,
+.wpo-resume-section .timeline-date,
+.portfolio-stack-idx,
+.wpo-site-header .navigation-holder .menu-num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+}
+
+/* ------------------------------------------------ reduced motion ------- */
+@media (prefers-reduced-motion: reduce) {
+
+    .scroll-progress {
+        display: none;
+    }
+
+    .swiss-underline::after,
+    .wpo-metrics-section a::after,
+    .wpo-about-section a::after {
+        transition: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ------------------------------------------- project stack index ------- */
+/* Replaces the template's fabricated client quote on the case-study page.
+   Same ruled-index language as the metrics section, so the two read as
+   one system rather than two unrelated modules. */
+.portfolio-stack {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid $text-color;
+
+    li {
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+        padding: 13px 0 12px;
+        border-bottom: 1px solid $border-color;
+    }
+}
+
+.portfolio-stack-idx {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: $dark-gray;
+    flex: none;
+    min-width: 2.2em;
+}
+
+.portfolio-stack-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: $text-color;
+    line-height: 1.3;
+}

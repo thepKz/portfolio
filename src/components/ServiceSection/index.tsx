@@ -1,12 +1,18 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import Slider from "react-slick";
-import { Fade } from "react-awesome-reveal";
+import Reveal from "../Reveal/Reveal";
 
 import services from "../../api/services";
 
 import arrow from "../../images/arrow.svg";
-import shape from "../../images/service/shape.png";
+/* The template shipped a photograph of a cartoon plush charm on a cord here.
+   It swung over the middle of the section headline — at 1440px it covered the
+   "SẢN" of "SẢN PHẨM" — and a Sanrio character is not something this sheet can
+   absorb. A plumb line does the same job the pendulum animation was written
+   for, means something in a grid system, and hangs in the margin instead of
+   through the type. */
+import shape from "../../images/service/plumb-line.svg";
 
 const ServiceSection: React.FC = () => {
 
@@ -91,9 +97,9 @@ const ServiceSection: React.FC = () => {
         </div>
 
         {/* SHAPE */}
-        <div className="service-shape">
+        <div className="service-shape" aria-hidden="true">
           <div className="service-shape-image pendulum">
-            <img src={shape} alt="shape" />
+            <img src={shape} alt="" width={96} height={760} />
           </div>
         </div>
 
@@ -104,11 +110,11 @@ const ServiceSection: React.FC = () => {
 
         <Slider {...settings} className="service-slider">
 
-          {services.map((service, index) => (
+          {services.map((service) => (
 
             <div key={service.id}>
 
-              <Fade direction="up" delay={index * 100} triggerOnce>
+              <Reveal>
 
                 <Link
                   className="service-card"
@@ -116,7 +122,14 @@ const ServiceSection: React.FC = () => {
                 >
 
                   <div className="service-image">
-                    <img src={service.image} alt={service.title} />
+                    <img
+                      src={service.image}
+                      width={service.imageWidth}
+                      height={service.imageHeight}
+                      alt={service.title}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
 
                   <div className="service-content">
@@ -137,7 +150,7 @@ const ServiceSection: React.FC = () => {
 
                 </Link>
 
-              </Fade>
+              </Reveal>
 
             </div>
 

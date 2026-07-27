@@ -1,5 +1,5 @@
 import React from "react";
-import { Fade } from "react-awesome-reveal";
+import Reveal from "../Reveal/Reveal";
 
 import { skillGroups } from "../../api/resume";
 
@@ -31,7 +31,7 @@ const SkillsSection: React.FC = () => {
 
           {/* GROUPS AS RULED ROWS */}
           {skillGroups.map((group, index) => (
-            <Fade key={group.id} direction="up" delay={index * 60} triggerOnce>
+            <Reveal key={group.id}>
               <div className="skill-row">
 
                 <div className="skill-row-head">
@@ -48,7 +48,7 @@ const SkillsSection: React.FC = () => {
                 </ul>
 
               </div>
-            </Fade>
+            </Reveal>
           ))}
 
         </div>

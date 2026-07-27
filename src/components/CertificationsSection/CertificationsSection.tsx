@@ -1,5 +1,5 @@
 import React from "react";
-import { Fade } from "react-awesome-reveal";
+import Reveal from "../Reveal/Reveal";
 
 import { certifications } from "../../api/resume";
 
@@ -15,8 +15,8 @@ const CertificationsSection: React.FC = () => {
 
         {/* GRID */}
         <div className="resume-grid certs-grid">
-          {certifications.map((cert, index) => (
-            <Fade key={cert.id} direction="up" delay={index * 80} triggerOnce>
+          {certifications.map((cert) => (
+            <Reveal key={cert.id}>
               <div className="cert-card">
                 <h3>{cert.title}</h3>
                 <div className="cert-meta">
@@ -24,7 +24,7 @@ const CertificationsSection: React.FC = () => {
                   <span className="cert-date">{cert.date}</span>
                 </div>
               </div>
-            </Fade>
+            </Reveal>
           ))}
         </div>
 

@@ -2,7 +2,9 @@
 	Fonts
 ----------------------------*/
 
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+// Webfonts are loaded from index.html via <link rel="preconnect"> + <link rel="stylesheet">.
+// A CSS @import here would be render-blocking AND serialised behind the stylesheet
+// download, which measurably delays first paint. Do not reintroduce it.
 
 // fonts
 $base-font-size: 18;
@@ -11,13 +13,41 @@ $font-style-2: "Newsreader";
 $heading-font: "Anton";
 
 // color
-$dark-gray: #7B7F85; //
+// Was #7B7F85, which measures 3.72:1 on the #F5F6F7 paper — under the 4.5:1 AA
+// minimum. Every consumer is 9–11px mono meta (hero labels, timeline dates,
+// certificate issuers, nav ordinals), i.e. the smallest type on the sheet, so
+// none of it qualifies for the large-text exemption. #6D7177 measures 4.54:1.
+// It is the same value as $text-color-s2 on purpose: 4.5:1 against this paper
+// leaves no room for a second, lighter grey tier, so the two collapse and the
+// meta/body hierarchy is carried by size, tracking and case instead of tint —
+// which is the more Swiss answer anyway. Do not lighten this again.
+$dark-gray: #6D7177; //
 $white-gray: #F5F6F7; //
 $mid-gray: #51575E; //
 $body-color: #fff;
 $white: #fff; //
 $light: #C1C4C8;
 $black: #000; //
+
+/*---------------------------
+	Accent — Klein blue
+----------------------------*/
+// The sheet is paper and ink and nothing else; this is the one signal colour,
+// and it only appears where it carries meaning — availability status, where
+// you are in the nav, the metric figures, scroll progress, open/closed state.
+// Decoration does not get it. One accent used five deliberate times reads as
+// a system; the same accent sprayed across every heading reads as a theme.
+//
+// Contrast, measured against the two grounds this site actually paints:
+//   #0B4DE3 on paper #F5F6F7 -> 6.09:1  — passes AA at any size
+//   #0B4DE3 on ink   #2B2E33 -> 2.07:1  — FAILS, hence $accent-on-dark
+//   #093CB4 on paper #F5F6F7 -> 8.38:1  — hover/pressed, still clearly blue
+//   #6E9BFF on ink   #2B2E33 -> 5.06:1  — passes AA on the dark sections
+// The dark sections (#1B1B1B, #2B2E33) are why the second tint exists at all.
+// Never put $accent on a dark ground — it is the one combination that fails.
+$accent: #0B4DE3;
+$accent-hover: #093CB4;
+$accent-on-dark: #6E9BFF;
 
 $theme-primary-color: #2B2E33; //
 $body-bg-color: #F5F6F7; //

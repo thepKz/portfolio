@@ -542,43 +542,40 @@
         }
     }
 
+    /* 6deg over a 665px cord swept the bob ±70px. That was fine for a plush
+       charm; on a plumb line it has to stay inside the margin, and a shallow
+       drift reads as an instrument settling rather than a toy swinging. */
     @keyframes pendulum {
-        0%   { transform: rotate(6deg); }
-        50%  { transform: rotate(-6deg); }
-        100% { transform: rotate(6deg); }
+        0%   { transform: rotate(1.8deg); }
+        50%  { transform: rotate(-1.8deg); }
+        100% { transform: rotate(1.8deg); }
     }
 
+    /* A plumb line, not a hanging ornament: narrow, and parked in the left
+       margin. It used to be a ~350px-wide photograph centred at 29% of the
+       viewport, which put it straight through the headline — the section
+       heading's glyphs start at x=170 on a 1440 sheet, and the charm sat at
+       243–593. */
     .service-shape {
         position: absolute;
         top: 0;
-        left: 29%;
-        transform: translateX(-50%);
+        left: 44px;
 
-        @media(max-width:575px) {
+        /* Below this the heading reflows into the margin and the line would
+           cross the type again. */
+        @media(max-width:1279px) {
             display: none;
         }
 
         .pendulum {
             transform-origin: top center;
-            animation: pendulum 3.2s ease-in-out infinite;
+            animation: pendulum 5.5s ease-in-out infinite;
         }
 
         img {
-            @media(max-width:1600px) {
-                max-width: 350px;
-            }
-
-            @media(max-width:1199px) {
-                max-width: 295px;
-            }
-
-            @media(max-width:991px) {
-                max-width: 210px;
-            }
-
-            @media(max-width:767px) {
-                max-width: 155px;
-            }
+            display: block;
+            width: 84px;
+            height: auto;
         }
     }
 
@@ -869,9 +866,28 @@
         }
     }
 
+    // The second ribbon runs PARALLEL to the first, not across it.
+    //
+    // It used to be rotated +2.073deg against the first ribbon's -5.073deg,
+    // which only reads as a crossing if the two have different centrelines.
+    // They did not: `top` resolved to the same value at every breakpoint from
+    // 1600px down (measured 0px apart at 1600/1440/1200/991/575, and 26px at
+    // 1920 against ribbons ~55px tall). A 7deg difference with no offset does
+    // not cross, it smears — the two bands overlapped across ~880px of a
+    // 1440 viewport and the text inside the overlap was unreadable.
+    //
+    // Parallel, offset by just over one band height, and counter-scrolling:
+    // the `marquee-s2` keyframe for that already shipped in _base.scss but was
+    // never wired to anything.
     .marquee-text-s2 {
-        top: 60%;
+        // Same 58% as the first ribbon. It used to be 60%, which was the only
+        // breakpoint where the two tops disagreed and made the gap 26px wider
+        // above 1600px than below it, for no reason.
+        top: 58%;
         left: -100px;
+        // Gap = type * 0.82 line-height + padding, rounded up, so the two
+        // ribbons never touch at any width.
+        transform: translateY(-50%) translateY(72px);
 
         @media(max-width:1600px) {
             top: 65%;
@@ -880,14 +896,19 @@
         @media(max-width:1199px) {
             top: 50%;
             left: 0;
+            transform: translateY(-50%) translateY(60px);
+        }
+
+        @media(max-width:991px) {
+            transform: translateY(-50%) translateY(46px);
         }
 
         @media(max-width:575px) {
             top: 60%;
         }
 
-        .s3 {
-            transform: rotate(2.073deg);
+        .marquee {
+            animation-name: marquee-s2;
         }
     }
 }
@@ -1179,18 +1200,32 @@
                 padding: 10px 0;
             }
 
+            /* The template drew these marks with Themify glyphs (\e627 open /
+               \e62a closed). That webfont was dropped in the performance pass —
+               446 KB of woff/ttf/eot/svg to render six symbols — but these two
+               rules kept asking for it, so every FAQ row rendered a tofu box
+               instead of a mark. Drawing the bars as gradients needs no font
+               load, cannot flash unstyled, and still inherits `color` exactly
+               the way the glyph did, so the open/closed colour swap below is
+               unchanged. Sized in px rather than em because the circle is a
+               fixed 60px disc, not a text box. */
+            /* Filled = open, outlined = closed. The fill carries the accent
+               rather than ink because open/closed is *state*, and state is
+               what the accent is for on this sheet. The mark is $white-gray
+               on #0B4DE3, measured at 6.09:1 in the rendered page, so it
+               stays legible; the ring goes accent too, since a grey hairline
+               around a blue disc reads as a rendering artefact. The closed
+               disc gains no colour at all. */
             &::after {
-                background: none;
-                font-family: "themify";
-                font-style: normal;
-                content: "\e627";
-                font-size: 18px;
-                transform: rotate(0deg);
-                font-weight: 700;
-                background-color: $theme-primary-color;
+                content: "";
+                background-color: $accent;
+                background-image: linear-gradient(currentColor, currentColor);
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: 14px 1.5px; // minus — this row is open
                 width: 60px;
                 height: 60px;
-                border: 1px solid $light;
+                border: 1px solid $accent;
                 border-radius: 50%;
                 color: $white-gray;
                 display: flex;
@@ -1199,9 +1234,9 @@
                 transition: all ease-in-out .3s;
 
                 @media(max-width:575px) {
-                    font-size: 14px;
                     width: 40px;
                     height: 40px;
+                    background-size: 11px 1.5px;
                 }
             }
 
@@ -1209,9 +1244,18 @@
                 color: $text-color;
 
                 &::after {
-                    content: "\e62a";
+                    // Second layer crosses the first, turning the minus into a plus.
+                    background-image:
+                        linear-gradient(currentColor, currentColor),
+                        linear-gradient(currentColor, currentColor);
+                    background-size: 14px 1.5px, 1.5px 14px;
                     color: $text-color;
                     background-color: transparent;
+                    border-color: $light;
+
+                    @media(max-width:575px) {
+                        background-size: 11px 1.5px, 1.5px 11px;
+                    }
                 }
             }
 
@@ -1235,7 +1279,9 @@
 .wpo-contact-section {
     position: relative;
     padding: 150px 0;
-    background-color: $light;
+    /* The wall's own yellow, sampled from the photograph, so the band never
+       flashes a grey plate against the image while the WebP decodes. */
+    background-color: #D6B629;
     min-height: 980px;
     z-index: 1;
 
@@ -1248,15 +1294,25 @@
         padding: 60px 0;
     }
 
+    /* `background-attachment: fixed` was here and did three bad things: it
+       sizes the image against the VIEWPORT rather than this band, so the crop
+       moved with window height; iOS Safari does not implement it, so the
+       parallax never shipped to half the audience and rendered as a zoomed
+       still instead; and it forces a full-layer repaint every scroll frame.
+       A plain `cover` is deterministic on every device for no runtime cost.
+
+       `center bottom` is the load-bearing part: the subject is a lone figure
+       walking the floor line at the left of a vast yellow wall, and anchoring
+       the bottom keeps her feet on that line at any viewport size. Anchoring
+       centre (the old value) pushed her below the fold. */
     &::before {
         position: absolute;
         content: "";
-        left: 0;
-        bottom: 0;
-        background: url(../../images/contact.png) no-repeat left center;
-        height: 100%;
-        width: 100%;
-        background-attachment: fixed;
+        inset: 0;
+        background-image: url(../../images/media/contact-space.webp);
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center bottom;
     }
 
     .contact-image {
@@ -1500,15 +1556,21 @@
 /* 3.9 Cta Section */
 .wpo-cta-section {
     padding-top: 175px;
+    /* The poster used to end exactly where the dark footer begins — two black
+       blocks separated by a 2px sliver of paper, which reads as a mistake
+       rather than a device. */
+    padding-bottom: 130px;
     position: relative;
     overflow: hidden;
 
     @media(max-width:991px) {
         padding-top: 90px;
+        padding-bottom: 80px;
     }
 
     @media(max-width:767px) {
         padding-top: 60px;
+        padding-bottom: 60px;
     }
 
     .wpo-cta-wrap {
@@ -1641,6 +1703,56 @@
                 }
             }
         }
+
+        /* Below the display word this was three centred stacks: 420px of copy
+           adrift in 440px of empty margin either side, then the poster centred
+           under it. The measure is 1303px wide and roughly a thousand pixels of
+           it carried nothing. From 992px up the tail of the section runs as a
+           real 12-column grid instead — copy hanging off a hairline on the left,
+           poster on the right — which fills the measure and halves the section's
+           dead height. Rows are placed explicitly so the wrapper divs Reveal
+           injects can't shift anything by accident. This block has to sit after
+           `.cta-text` above: same specificity, so source order is what lets
+           `max-width: none` beat the 420px clamp. */
+        @media(min-width:992px) {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            column-gap: 30px;
+
+            >.cta-content {
+                grid-column: 1 / -1;
+                grid-row: 1;
+            }
+
+            &::before {
+                content: "";
+                grid-column: 1 / -1;
+                grid-row: 2;
+                height: 1px;
+                background: $text-color;
+                margin: 40px 0;
+            }
+
+            >.cta-text {
+                grid-column: 1 / span 5;
+                grid-row: 3;
+                max-width: none;
+                margin: 0;
+                /* Stretching to the row height (set by the poster) and pushing
+                   the two children apart lands the call to action on the
+                   poster's bottom edge without hard-coding a height. */
+                align-self: stretch;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: 40px;
+            }
+
+            >.cta-media {
+                grid-column: 8 / -1;
+                grid-row: 3;
+            }
+        }
     }
 
     .cta-image {
@@ -1649,6 +1761,20 @@
 
         @media(max-width:991px) {
             padding-top: 60px;
+        }
+
+        /* In the grid the poster is no longer a centred block below the copy —
+           it fills its five columns, so the 100px of top padding that used to
+           separate the two stacks is now just a misalignment against the rule. */
+        @media(min-width:992px) {
+            padding-top: 0;
+            text-align: left;
+
+            img {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
         }
     }
 }

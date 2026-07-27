@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1292 721" role="img" aria-labelledby="p08t p08d" preserveAspectRatio="xMidYMid meet">
+  <title id="p08t">StudyBlog — cumulative readership plate</title>
+  <desc id="p08d">A Swiss-grid data plate charting cumulative readership as a rising step area from 2022 to 2026. Only the endpoint is labelled, at 85,000 plus views; the intermediate steps are left unlabelled. The x axis is ticked 2023, 2024, 2025 and 2026, and a mono spec block reads articles five, team of one, since 2022.</desc>
+
+  <rect x="0" y="0" width="1292" height="721" fill="#F5F6F7"/>
+
+  <!-- 12 column modular grid -->
+  <g stroke="#D7D8DA" stroke-width="1" fill="none">
+    <path d="M64 150V650M139 150V650M163 150V650M238 150V650M262 150V650M337 150V650M361 150V650M436 150V650"/>
+    <path d="M460 150V650M535 150V650M559 150V650M634 150V650M658 150V650M733 150V650M757 150V650M832 150V650"/>
+    <path d="M856 150V650M931 150V650M955 150V650M1030 150V650M1054 150V650M1129 150V650M1153 150V650M1228 150V650"/>
+  </g>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+
+    <!-- masthead -->
+    <text x="64" y="56" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">PROJECT DATA</text>
+    <text x="1228" y="56" font-size="10" letter-spacing="0.08em" fill="#2B2E33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">08 / STUDYBLOG</text>
+    <text x="64" y="102" font-size="34" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">STUDYBLOG</text>
+    <text x="1228" y="102" font-size="14" font-weight="700" letter-spacing="0.08em" fill="#6D7177" text-anchor="end">TECHNICAL WRITING · READERSHIP</text>
+    <line x1="64" y1="120" x2="1228" y2="120" stroke="#2B2E33" stroke-width="1"/>
+    <text x="64" y="144" font-size="11" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">CUMULATIVE READERSHIP · STEP CHART</text>
+
+    <text x="64" y="172" font-size="13" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">READERSHIP</text>
+    <text x="64" y="190" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">CUMULATIVE VIEWS · UNLABELLED SCALE</text>
+
+    <!-- horizontal reference rules -->
+    <g stroke="#D7D8DA" stroke-width="1" fill="none">
+      <path d="M64 220H856M64 280H856M64 340H856M64 400H856M64 460H856M64 520H856"/>
+    </g>
+
+    <!-- step area -->
+    <path d="M64 540V522H163V502H262V476H361V444H460V406H559V362H658V310H757V240H856V540Z" fill="#D7D8DA"/>
+    <path d="M64 522H163V502H262V476H361V444H460V406H559V362H658V310H757V240H856" fill="none" stroke="#2B2E33" stroke-width="2"/>
+
+    <!-- axes -->
+    <line x1="64" y1="200" x2="64" y2="540" stroke="#2B2E33" stroke-width="1"/>
+    <line x1="64" y1="540" x2="856" y2="540" stroke="#2B2E33" stroke-width="1"/>
+
+    <!-- x ticks -->
+    <g stroke="#2B2E33" stroke-width="1" fill="none">
+      <path d="M262 540V550M460 540V550M658 540V550M856 540V550"/>
+    </g>
+    <g stroke="#6D7177" stroke-width="1" fill="none">
+      <path d="M163 540V546M361 540V546M559 540V546M757 540V546"/>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="0.08em" fill="#2B2E33">
+      <text x="268" y="570">2023</text>
+      <text x="466" y="570">2024</text>
+      <text x="664" y="570">2025</text>
+      <text x="862" y="570">2026</text>
+    </g>
+    <text x="64" y="570" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">2022 ORIGIN</text>
+
+    <!-- endpoint -->
+    <rect x="851" y="235" width="10" height="10" fill="#2B2E33"/>
+    <line x1="866" y1="240" x2="947" y2="240" stroke="#2B2E33" stroke-width="1"/>
+    <text x="955" y="234" font-size="26" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">85,000+</text>
+    <text x="955" y="262" font-size="15" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">VIEWS</text>
+    <text x="955" y="286" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">CUMULATIVE · ENDPOINT</text>
+
+    <!-- spec block -->
+    <line x1="955" y1="380" x2="1228" y2="380" stroke="#2B2E33" stroke-width="1"/>
+    <text x="955" y="402" font-size="13" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">SPEC</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="0.08em" fill="#2B2E33">
+      <text x="955" y="432">ARTICLES 5</text>
+      <text x="955" y="458">TEAM 1</text>
+      <text x="955" y="484">SINCE 2022</text>
+    </g>
+
+    <line x1="955" y1="516" x2="1228" y2="516" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="955" y="538" font-size="13" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">READING</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="0.08em" fill="#6D7177">
+      <text x="955" y="564">STEPS ARE ORDINAL</text>
+      <text x="955" y="584">NOT INTERPOLATED</text>
+    </g>
+
+    <!-- keyline -->
+    <line x1="64" y1="608" x2="856" y2="608" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="64" y="630" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ENDPOINT LABELLED · INTERMEDIATE STEPS UNLABELLED</text>
+
+    <!-- footer -->
+    <line x1="64" y1="650" x2="1228" y2="650" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="64" y="676" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">WRITE · PUBLISH · COMPOUND</text>
+    <text x="1228" y="676" font-size="10" letter-spacing="0.08em" fill="#6D7177" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SYSTEM PLATE</text>
+  </g>
+</svg>
