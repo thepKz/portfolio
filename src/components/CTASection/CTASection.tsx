@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import { Link } from "react-router-dom";
-import { Fade } from "react-awesome-reveal";
+import Reveal from "../Reveal/Reveal";
 
 import useSplitTextAnimation from "../splittextAnimation/useSplitTextAnimation";
 
@@ -10,7 +10,9 @@ import line2 from "../../images/line-2.svg";
 import line3 from "../../images/line-3.svg";
 import line4 from "../../images/line-4.svg";
 import arrow from "../../images/arrow-2.svg";
-import ctaImg from "../../images/cta.png";
+import { sections } from "../../config/media";
+
+const ctaImg = sections.cta;
 
 const CTASection: React.FC = () => {
 
@@ -52,21 +54,21 @@ const CTASection: React.FC = () => {
 
             <div className="cta-item">
 
-              <Fade direction="up" delay={200} triggerOnce>
+              <Reveal>
                 <h2>
                   Biến ý tưởng của bạn thành sản phẩm phần mềm thật.
                 </h2>
-              </Fade>
+              </Reveal>
 
-              <Fade direction="up" delay={300} triggerOnce>
+              <Reveal>
                 <h2>
                   Dù là web, microservices hay mobile, tôi sẽ giúp bạn xây dựng và ship trọn vẹn.
                 </h2>
-              </Fade>
+              </Reveal>
 
             </div>
 
-            <Fade direction="up" delay={400} triggerOnce>
+            <Reveal>
 
               <div className="theme-btn">
 
@@ -87,18 +89,27 @@ const CTASection: React.FC = () => {
 
               </div>
 
-            </Fade>
+            </Reveal>
 
           </div>
 
           {/* IMAGE */}
-          <Fade direction="up" delay={500} triggerOnce>
+          {/* The class lands on the wrapper div Reveal renders, which is what
+              the grid places. */}
+          <Reveal className="cta-media">
 
             <div className="cta-image">
-              <img src={ctaImg} alt="cta" />
+              <img
+                src={ctaImg.src}
+                width={ctaImg.width}
+                height={ctaImg.height}
+                alt={ctaImg.alt}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
 
-          </Fade>
+          </Reveal>
 
         </div>
 

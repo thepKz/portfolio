@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 701 290" role="img" aria-labelledby="p10t p10d" preserveAspectRatio="xMidYMid meet">
+  <title id="p10t">404 — page not found plate</title>
+  <desc id="p10d">A Swiss-grid error plate. A large 404 sits left aligned over a fine twelve column grid, with small letter-spaced caps to the right reading page not found and return to index beside a vector arrow, plus a mono status 404 note.</desc>
+
+  <rect x="0" y="0" width="701" height="290" fill="#F5F6F7"/>
+
+  <!-- 12 column modular grid: origin 38, column 42, gutter 11 -->
+  <g stroke="#D7D8DA" stroke-width="1" fill="none">
+    <path d="M38 56V254M80 56V254M91 56V254M133 56V254M144 56V254M186 56V254M197 56V254M239 56V254"/>
+    <path d="M250 56V254M292 56V254M303 56V254M345 56V254M356 56V254M398 56V254M409 56V254M451 56V254"/>
+    <path d="M462 56V254M504 56V254M515 56V254M557 56V254M568 56V254M610 56V254M621 56V254M663 56V254"/>
+    <path d="M38 218H398"/>
+  </g>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+
+    <!-- masthead -->
+    <text x="38" y="32" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ERROR PLATE</text>
+    <text x="663" y="32" font-size="9" letter-spacing="0.08em" fill="#2B2E33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">10 / ERROR</text>
+    <line x1="38" y1="44" x2="663" y2="44" stroke="#2B2E33" stroke-width="1"/>
+
+    <!-- numeral -->
+    <text x="38" y="218" font-size="180" font-weight="700" letter-spacing="0" fill="#2B2E33">404</text>
+
+    <!-- right block -->
+    <line x1="409" y1="100" x2="663" y2="100" stroke="#2B2E33" stroke-width="1"/>
+    <text x="409" y="126" font-size="18" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">PAGE NOT FOUND</text>
+    <text x="409" y="150" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">THIS URL HAS NO ROUTE</text>
+
+    <rect x="409" y="185" width="24" height="3" fill="#2B2E33"/>
+    <polygon points="445,186.5 431,179 431,194" fill="#2B2E33"/>
+    <text x="457" y="192" font-size="13" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">RETURN TO INDEX</text>
+
+    <line x1="409" y1="214" x2="663" y2="214" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="409" y="236" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">STATUS 404</text>
+
+    <!-- footer -->
+    <line x1="38" y1="254" x2="663" y2="254" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="38" y="274" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">NOT FOUND</text>
+    <text x="663" y="274" font-size="9" letter-spacing="0.08em" fill="#6D7177" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SYSTEM PLATE</text>
+  </g>
+</svg>

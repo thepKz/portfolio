@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 746 473" role="img" aria-labelledby="p02t p02d" preserveAspectRatio="xMidYMid meet">
+  <title id="p02t">Microservices architecture — service topology plate</title>
+  <desc id="p02d">A Swiss-grid topology diagram: a wide API gateway node linked to a Eureka registry node, both dropping onto a horizontal bus that feeds eight equal service squares labelled identity, campaign, donation, payment, chat, media, notify and audit. All connections are right-angle hairlines.</desc>
+
+  <rect x="0" y="0" width="746" height="473" fill="#F5F6F7"/>
+
+  <!-- 12 column modular grid -->
+  <g stroke="#D7D8DA" stroke-width="1" fill="none">
+    <path d="M40 108V424M79 108V424M97 108V424M136 108V424M154 108V424M193 108V424M211 108V424M250 108V424"/>
+    <path d="M268 108V424M307 108V424M325 108V424M364 108V424M382 108V424M421 108V424M439 108V424M478 108V424"/>
+    <path d="M496 108V424M535 108V424M553 108V424M592 108V424M610 108V424M649 108V424M667 108V424M706 108V424"/>
+  </g>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+
+    <!-- masthead -->
+    <text x="40" y="44" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SERVICE PLATE</text>
+    <text x="706" y="44" font-size="9" letter-spacing="0.08em" fill="#2B2E33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">02 / MICROSERVICES</text>
+    <text x="40" y="78" font-size="23" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">MICROSERVICES</text>
+    <line x1="40" y1="94" x2="706" y2="94" stroke="#2B2E33" stroke-width="1"/>
+    <text x="40" y="128" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">GATEWAY · REGISTRY · EIGHT BOUNDED SERVICES</text>
+
+    <!-- tier one: gateway and registry -->
+    <g stroke="#2B2E33" stroke-width="1" fill="none">
+      <rect x="40" y="150" width="381" height="42"/>
+      <rect x="496" y="150" width="210" height="42"/>
+    </g>
+    <text x="56" y="176" font-size="14" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">API GATEWAY</text>
+    <text x="512" y="176" font-size="14" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">EUREKA REGISTRY</text>
+    <text x="404" y="176" font-size="9" letter-spacing="0.08em" fill="#6D7177" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">EDGE</text>
+
+    <!-- registry link, orthogonal -->
+    <line x1="429" y1="171" x2="488" y2="171" stroke="#2B2E33" stroke-width="1"/>
+    <polygon points="496,171 486,166 486,176" fill="#2B2E33"/>
+    <polygon points="421,171 431,166 431,176" fill="#2B2E33"/>
+    <text x="429" y="163" font-size="8" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SYNC</text>
+
+    <!-- drops onto the service bus -->
+    <g stroke="#2B2E33" stroke-width="1" fill="none">
+      <path d="M230 192V250"/>
+      <path d="M601 192V250"/>
+      <path d="M68 250H678"/>
+    </g>
+    <text x="240" y="228" font-size="8" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ROUTE</text>
+    <text x="611" y="228" font-size="8" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">DISCOVER</text>
+
+    <!-- service drops -->
+    <g stroke="#6D7177" stroke-width="1" fill="none">
+      <path d="M68 250V282M155 250V282M242 250V282M329 250V282M416 250V282M503 250V282M590 250V282M678 250V282"/>
+    </g>
+    <g fill="#6D7177">
+      <polygon points="68,290 63,280 73,280"/>
+      <polygon points="155,290 150,280 160,280"/>
+      <polygon points="242,290 237,280 247,280"/>
+      <polygon points="329,290 324,280 334,280"/>
+      <polygon points="416,290 411,280 421,280"/>
+      <polygon points="503,290 498,280 508,280"/>
+      <polygon points="590,290 585,280 595,280"/>
+      <polygon points="678,290 673,280 683,280"/>
+    </g>
+
+    <!-- eight equal service squares -->
+    <g stroke="#2B2E33" stroke-width="1" fill="none">
+      <rect x="40" y="290" width="57" height="57"/>
+      <rect x="127" y="290" width="57" height="57"/>
+      <rect x="214" y="290" width="57" height="57"/>
+      <rect x="301" y="290" width="57" height="57"/>
+      <rect x="388" y="290" width="57" height="57"/>
+      <rect x="475" y="290" width="57" height="57"/>
+      <rect x="562" y="290" width="57" height="57"/>
+      <rect x="649" y="290" width="57" height="57"/>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" letter-spacing="0.08em" fill="#6D7177">
+      <text x="48" y="308">01</text>
+      <text x="135" y="308">02</text>
+      <text x="222" y="308">03</text>
+      <text x="309" y="308">04</text>
+      <text x="396" y="308">05</text>
+      <text x="483" y="308">06</text>
+      <text x="570" y="308">07</text>
+      <text x="657" y="308">08</text>
+    </g>
+    <g fill="#2B2E33">
+      <rect x="48" y="326" width="13" height="13"/>
+      <rect x="135" y="326" width="13" height="13"/>
+      <rect x="222" y="326" width="13" height="13"/>
+      <rect x="309" y="326" width="13" height="13"/>
+      <rect x="396" y="326" width="13" height="13"/>
+      <rect x="483" y="326" width="13" height="13"/>
+      <rect x="570" y="326" width="13" height="13"/>
+      <rect x="657" y="326" width="13" height="13"/>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" letter-spacing="0.08em" fill="#2B2E33">
+      <text x="40" y="364">IDENTITY</text>
+      <text x="127" y="364">CAMPAIGN</text>
+      <text x="214" y="364">DONATION</text>
+      <text x="301" y="364">PAYMENT</text>
+      <text x="388" y="364">CHAT</text>
+      <text x="475" y="364">MEDIA</text>
+      <text x="562" y="364">NOTIFY</text>
+      <text x="649" y="364">AUDIT</text>
+    </g>
+
+    <!-- notes -->
+    <line x1="40" y1="386" x2="421" y2="386" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="40" y="404" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">INDEPENDENT DEPLOY · ISOLATED FAILURE</text>
+
+    <!-- footer -->
+    <line x1="40" y1="424" x2="706" y2="424" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="40" y="444" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ORTHOGONAL ROUTING ONLY</text>
+    <text x="706" y="444" font-size="9" letter-spacing="0.08em" fill="#6D7177" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SYSTEM PLATE</text>
+  </g>
+</svg>

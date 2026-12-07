@@ -36,7 +36,7 @@ const PortfolioSinglePage: React.FC = () => {
               {/* TOP IMAGE */}
               <div className="portfolio-image-top">
                 <div className="portfolio-image">
-                  <img src={project.singleimage} alt={project.title} />
+                  <img src={project.singleimage} alt={project.title} decoding="async" />
                 </div>
               </div>
 
@@ -102,11 +102,11 @@ const PortfolioSinglePage: React.FC = () => {
                 <div className="image-item">
 
                   <div className="image">
-                    <img src={project.singleimage2} alt="" />
+                    <img src={project.singleimage2} alt="" loading="lazy" decoding="async" />
                   </div>
 
                   <div className="image">
-                    <img src={project.singleimage3} alt="" />
+                    <img src={project.singleimage3} alt="" loading="lazy" decoding="async" />
                   </div>
 
                 </div>
@@ -137,34 +137,30 @@ const PortfolioSinglePage: React.FC = () => {
               {/* IMAGE */}
               <div className="portfolio-image">
                 <div className="image">
-                  <img src={project.singleimage4} alt="" />
+                  <img src={project.singleimage4} alt="" loading="lazy" decoding="async" />
                 </div>
               </div>
 
-              {/* CLIENT REVIEW */}
+              {/* STACK */}
               <div className="post portfolio-content">
 
                 <div className="portfolio-item">
 
                   <div className="portfolio-left">
-                    <span>03  //  Nhận xét</span>
+                    <span>03  //  Công nghệ</span>
                   </div>
 
                   <div className="portfolio-right">
-                    <div className="shape">
-                      <svg width="48" height="30" viewBox="0 0 48 30"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path d="M5.5 0H24L12.16 30H0L5.5 0Zm24 0H48L36.18 30H24L29.5 0Z"
-                          fill="#6D7177" />
-                      </svg>
-                    </div>
-                    <div className="text">
-                      <p>
-                        “Sản phẩm được bàn giao đúng hạn, vận hành ổn định và đúng yêu cầu nghiệp vụ. Rất đáng tin cậy.”
-                      </p>
-                      <span>- Quản lý dự án</span>
-                    </div>
-
+                    <ol className="portfolio-stack">
+                      {project.stack.map((tech, i) => (
+                        <li key={tech}>
+                          <span className="portfolio-stack-idx" aria-hidden="true">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <span className="portfolio-stack-name">{tech}</span>
+                        </li>
+                      ))}
+                    </ol>
                   </div>
 
                 </div>

@@ -12,18 +12,22 @@ import CertificationsSection from '../../components/CertificationsSection/Certif
 import PortfolioSection from '../../components/PortfolioSection/PortfolioSection';
 import ServiceSection from '../../components/ServiceSection';
 import WhyChooseUsSection from '../../components/WhyChooseUsSection/WhyChooseUsSection';
-import TestimonialSection from '../../components/Testimonial/TestimonialSection';
+import MetricsSection from '../../components/MetricsSection/MetricsSection';
 import CTASection from '../../components/CTASection/CTASection';
 import FaqSection from '../../components/FaqSection/FaqSection';
 import ContactSection from '../../components/ContactSection/ContactSection';
 import Footer from '../../components/footer/Footer';
 import Scrollbar from '../../components/scrollbar/scrollbar';
+import ScrollProgress from '../../components/ScrollProgress/ScrollProgress';
+import useSectionRules from '../../components/useSectionRules/useSectionRules';
 
 gsap.registerPlugin(ScrollToPlugin);
 
 const HomePage: React.FC = () => {
 
     const location = useLocation();
+
+    useSectionRules();
 
     /* =========================
        HASH SCROLL
@@ -51,6 +55,7 @@ const HomePage: React.FC = () => {
 
     return (
         <Fragment>
+            <ScrollProgress />
             <Header />
             <HeroStatic />
             <AboutSection />
@@ -61,7 +66,7 @@ const HomePage: React.FC = () => {
             <ServiceSection />
             <WhyChooseUsSection />
             <CertificationsSection />
-            <TestimonialSection />
+            <MetricsSection />
             <FaqSection />
             <ContactSection />
             <CTASection />

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Fade } from "react-awesome-reveal";
+import Reveal from "../Reveal/Reveal";
 
 import services from "../../api/services";
 
@@ -14,11 +14,11 @@ const ServiceSectionS2: React.FC = () => {
 
         <div className="container">
           <div className="row">
-            {services.map((service, index) => (
+            {services.map((service) => (
 
               <div className="col-lg-6 col-md-6 col-12" key={service.id}>
 
-                <Fade direction="up" delay={index * 100} triggerOnce>
+                <Reveal>
 
                   <Link
                     className="service-card"
@@ -26,7 +26,14 @@ const ServiceSectionS2: React.FC = () => {
                   >
 
                     <div className="service-image">
-                      <img src={service.image} alt={service.title} />
+                      <img
+                        src={service.image}
+                        width={service.imageWidth}
+                        height={service.imageHeight}
+                        alt={service.title}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
 
                     <div className="service-content">
@@ -47,7 +54,7 @@ const ServiceSectionS2: React.FC = () => {
 
                   </Link>
 
-                </Fade>
+                </Reveal>
 
               </div>
 

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 746 473" role="img" aria-labelledby="p03t p03d" preserveAspectRatio="xMidYMid meet">
+  <title id="p03t">Mobile application development — cross-platform plate</title>
+  <desc id="p03d">A Swiss-grid plate with two hairline phone outlines labelled iOS and Android, each holding the same wireframe of a header bar, five list rows and a tab bar. A vertical Flutter and Dart label sits to the right beside a specification list reading single codebase, real-time chat and push via FCM.</desc>
+
+  <rect x="0" y="0" width="746" height="473" fill="#F5F6F7"/>
+
+  <!-- 12 column modular grid -->
+  <g stroke="#D7D8DA" stroke-width="1" fill="none">
+    <path d="M40 108V424M79 108V424M97 108V424M136 108V424M154 108V424M193 108V424M211 108V424M250 108V424"/>
+    <path d="M268 108V424M307 108V424M325 108V424M364 108V424M382 108V424M421 108V424M439 108V424M478 108V424"/>
+    <path d="M496 108V424M535 108V424M553 108V424M592 108V424M610 108V424M649 108V424M667 108V424M706 108V424"/>
+  </g>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+
+    <!-- masthead -->
+    <text x="40" y="44" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SERVICE PLATE</text>
+    <text x="706" y="44" font-size="9" letter-spacing="0.08em" fill="#2B2E33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">03 / MOBILE</text>
+    <text x="40" y="78" font-size="23" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">MOBILE APPLICATIONS</text>
+    <line x1="40" y1="94" x2="706" y2="94" stroke="#2B2E33" stroke-width="1"/>
+    <text x="706" y="128" font-size="10" letter-spacing="0.08em" fill="#6D7177" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ONE CODEBASE · TWO PLATFORMS</text>
+
+    <!-- platform labels -->
+    <text x="40" y="142" font-size="12" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">IOS</text>
+    <text x="211" y="142" font-size="12" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">ANDROID</text>
+
+    <!-- device one -->
+    <rect x="40" y="150" width="153" height="230" rx="4" fill="none" stroke="#2B2E33" stroke-width="1"/>
+    <rect x="52" y="164" width="129" height="8" fill="#2B2E33"/>
+    <g stroke="#2B2E33" stroke-width="1" fill="none">
+      <rect x="52" y="188" width="14" height="14"/>
+      <rect x="52" y="218" width="14" height="14"/>
+      <rect x="52" y="248" width="14" height="14"/>
+      <rect x="52" y="278" width="14" height="14"/>
+      <rect x="52" y="308" width="14" height="14"/>
+    </g>
+    <g stroke="#6D7177" stroke-width="1" fill="none">
+      <path d="M74 192H181M74 222H181M74 252H181M74 282H181M74 312H181"/>
+    </g>
+    <g stroke="#D7D8DA" stroke-width="1" fill="none">
+      <path d="M74 199H150M74 229H150M74 259H150M74 289H150M74 319H150"/>
+    </g>
+    <line x1="52" y1="344" x2="181" y2="344" stroke="#2B2E33" stroke-width="1"/>
+    <g fill="#D7D8DA">
+      <rect x="64" y="354" width="9" height="9"/>
+      <rect x="112" y="354" width="9" height="9"/>
+      <rect x="160" y="354" width="9" height="9"/>
+    </g>
+
+    <!-- device two -->
+    <rect x="211" y="150" width="153" height="230" rx="4" fill="none" stroke="#2B2E33" stroke-width="1"/>
+    <rect x="223" y="164" width="129" height="8" fill="#2B2E33"/>
+    <g stroke="#2B2E33" stroke-width="1" fill="none">
+      <rect x="223" y="188" width="14" height="14"/>
+      <rect x="223" y="218" width="14" height="14"/>
+      <rect x="223" y="248" width="14" height="14"/>
+      <rect x="223" y="278" width="14" height="14"/>
+      <rect x="223" y="308" width="14" height="14"/>
+    </g>
+    <g stroke="#6D7177" stroke-width="1" fill="none">
+      <path d="M245 192H352M245 222H352M245 252H352M245 282H352M245 312H352"/>
+    </g>
+    <g stroke="#D7D8DA" stroke-width="1" fill="none">
+      <path d="M245 199H321M245 229H321M245 259H321M245 289H321M245 319H321"/>
+    </g>
+    <line x1="223" y1="344" x2="352" y2="344" stroke="#2B2E33" stroke-width="1"/>
+    <g fill="#D7D8DA">
+      <rect x="235" y="354" width="9" height="9"/>
+      <rect x="283" y="354" width="9" height="9"/>
+      <rect x="331" y="354" width="9" height="9"/>
+    </g>
+
+    <!-- parity measure -->
+    <g stroke="#6D7177" stroke-width="1" fill="none">
+      <path d="M40 396H364M40 392V400M364 392V400M193 392V400M211 392V400"/>
+    </g>
+    <text x="40" y="414" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">IDENTICAL WIDGET TREE</text>
+
+    <!-- vertical framework label -->
+    <text x="404" y="380" font-size="21" font-weight="700" letter-spacing="0.08em" fill="#2B2E33" transform="rotate(-90 404 380)">FLUTTER · DART</text>
+
+    <!-- spec list -->
+    <line x1="475" y1="150" x2="706" y2="150" stroke="#2B2E33" stroke-width="1"/>
+    <text x="475" y="168" font-size="11" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">SPEC</text>
+    <g fill="#2B2E33">
+      <rect x="475" y="188" width="7" height="7"/>
+      <rect x="475" y="212" width="7" height="7"/>
+      <rect x="475" y="236" width="7" height="7"/>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.08em" fill="#2B2E33">
+      <text x="492" y="195">SINGLE CODEBASE</text>
+      <text x="492" y="219">REAL-TIME CHAT</text>
+      <text x="492" y="243">PUSH · FCM</text>
+    </g>
+
+    <line x1="475" y1="272" x2="706" y2="272" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="475" y="290" font-size="11" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">KEY</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.08em" fill="#6D7177">
+      <text x="475" y="312">01 APP BAR</text>
+      <text x="475" y="332">02 LIST VIEW</text>
+      <text x="475" y="352">03 TAB BAR</text>
+    </g>
+
+    <!-- footer -->
+    <line x1="40" y1="424" x2="706" y2="424" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="40" y="444" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">BUILD ONCE · SHIP BOTH STORES</text>
+    <text x="706" y="444" font-size="9" letter-spacing="0.08em" fill="#6D7177" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SYSTEM PLATE</text>
+  </g>
+</svg>

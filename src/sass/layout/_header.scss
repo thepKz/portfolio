@@ -106,25 +106,6 @@
 		visibility: visible;
 	}
 
-	.wpo-site-header #navbar>ul>li>.sub-menu>.menu-item-has-children>a {
-		position: relative;
-	}
-
-	.wpo-site-header #navbar>ul>li>.sub-menu>.menu-item-has-children>a:before {
-		font-family: "themify";
-		content: "\e649";
-		font-size: 11px;
-		font-size: 0.73333rem;
-		position: absolute;
-		right: 15px;
-		top: 58%;
-		-webkit-transform: translateY(-50%);
-		-moz-transform: translateY(-50%);
-		-o-transform: translateY(-50%);
-		-ms-transform: translateY(-50%);
-		transform: translateY(-50%);
-	}
-
 	.wpo-site-header #navbar>ul>li:hover>.sub-menu {
 		top: 100%;
 		visibility: visible;
@@ -453,25 +434,6 @@
 				&:hover,
 				&.active {
 					color: #fff;
-				}
-
-				&:before {
-					font-family: "themify";
-					content: "\e649";
-					font-size: 11px;
-					font-size: calc-rem-value(11);
-					position: absolute;
-					right: 30px;
-					top: 50%;
-					@include translatingY();
-					@include transition-time(0.3s);
-				}
-
-				&.rotate {
-					&:before {
-						transform: rotate(90deg);
-						top: 29%;
-					}
 				}
 
 				&.rotate {

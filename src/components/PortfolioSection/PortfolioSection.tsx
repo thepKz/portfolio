@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Fade } from "react-awesome-reveal";
+import Reveal from "../Reveal/Reveal";
 import portfolio from "../../api/portfolio";
 
 
@@ -22,17 +22,24 @@ const PortfolioSection: React.FC = () => {
           {/* GRID */}
           <div className="row">
 
-            {portfolio.map((item, index) => (
+            {portfolio.map((item) => (
 
               <div key={item.id} className={item.col}>
 
-                <Fade direction="up" delay={index * 100} triggerOnce>
+                <Reveal>
 
                   <div className="portfolio-card">
 
                     {/* IMAGE */}
                     <div className="portfolio-image left-to-right-light">
-                      <img src={item.image} alt={item.title} />
+                      <img
+                        src={item.image}
+                        width={item.imageWidth}
+                        height={item.imageHeight}
+                        alt={item.title}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
 
                     {/* CATEGORY */}
@@ -71,7 +78,7 @@ const PortfolioSection: React.FC = () => {
 
                   </div>
 
-                </Fade>
+                </Reveal>
 
               </div>
 

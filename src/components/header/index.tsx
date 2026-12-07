@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
@@ -6,6 +6,7 @@ import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import logo from "../../images/logo.png";
 import arrow from "../../images/arrow-2.svg";
 import MobileMenu from "../MobileMenu/MobileMenu";
+import Icon from "../Icon/Icon";
 
 gsap.registerPlugin(ScrollToPlugin);
 
@@ -19,9 +20,10 @@ const menus: MenuItem[] = [
   { id: 1, title: "Giới thiệu", link: "#about" },
   { id: 2, title: "Kỹ năng", link: "#skills" },
   { id: 3, title: "Dự án", link: "#portfolio" },
-  { id: 4, title: "Kinh nghiệm", link: "#experience" },
-  { id: 5, title: "Dịch vụ", link: "#service" },
-  { id: 6, title: "Liên hệ", link: "#contact" },
+  { id: 4, title: "Số liệu", link: "#metrics" },
+  { id: 5, title: "Kinh nghiệm", link: "#experience" },
+  { id: 6, title: "Dịch vụ", link: "#service" },
+  { id: 7, title: "Liên hệ", link: "#contact" },
 ];
 
 const Header: React.FC = () => {
@@ -32,6 +34,7 @@ const Header: React.FC = () => {
   const isHidden = useRef(false);
   const lastScrollY = useRef(0);
   const currentTween = useRef<gsap.core.Tween | null>(null);
+  const [activeId, setActiveId] = useState<string>("");
 
   const stickyThreshold = 600;
 
@@ -132,6 +135,61 @@ const Header: React.FC = () => {
   }, []);
 
   /* =========================
+     ACTIVE SECTION
+     Marks the nav entry for whichever section currently owns the upper
+     third of the viewport, so the index always says where you are.
+  ========================== */
+  useEffect(() => {
+    const ids = menus
+      .filter((m) => m.link.startsWith("#"))
+      .map((m) => m.link.slice(1));
+
+    const nodes = ids
+      .map((id) => document.getElementById(id))
+      .filter((n): n is HTMLElement => n !== null);
+
+    if (!nodes.length) return;
+
+    // The observer callback only receives sections whose intersection state
+    // CHANGED, never the full set. Ranking that batch alone marked the wrong
+    // entry whenever a section left the band on its own (the batch then holds
+    // one non-intersecting entry, nothing is set, and the previous id sticks —
+    // "07 Liên hệ" stayed lit while the About intro was on screen). So keep the
+    // live set outside the callback and rank that.
+    const live = new Set<string>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) live.add(e.target.id);
+          else live.delete(e.target.id);
+        });
+
+        // Rank by GREATEST top, i.e. the section that entered the band most
+        // recently. Ranking by smallest top instead reads as "whichever section
+        // started highest up the page", and the one you are leaving always
+        // started higher than the one you are entering — it still spans the
+        // band from above with a large negative top, so it wins forever and the
+        // index lags a full section behind (measured: at #skills it said
+        // "01 Giới thiệu", at #portfolio "02 Kỹ năng"). Positions are read here
+        // rather than taken from the entry snapshots, which are frames stale.
+        const current = nodes
+          .filter((n) => live.has(n.id))
+          .sort(
+            (a, b) =>
+              b.getBoundingClientRect().top - a.getBoundingClientRect().top,
+          )[0];
+
+        setActiveId(current ? current.id : "");
+      },
+      { rootMargin: "-20% 0px -70% 0px", threshold: 0 },
+    );
+
+    nodes.forEach((n) => observer.observe(n));
+    return () => observer.disconnect();
+  }, []);
+
+  /* =========================
      SMOOTH SCROLL
   ========================== */
   const handleScroll = (target: string) => (e: React.MouseEvent) => {
@@ -197,36 +255,47 @@ const Header: React.FC = () => {
                 >
 
                   <button className="menu-close">
-                    <i className="ti-close"></i>
+                    <Icon name="close" />
                   </button>
 
                   <ul className="nav navbar-nav mb-2 mb-lg-0">
 
-                    {menus.map((item) => (
-                      <li key={item.id}>
+                    {menus.map((item, index) => {
+                      const isActive = item.link === `#${activeId}`;
+                      const num = String(index + 1).padStart(2, "0");
 
-                        {/* If it's section link → use GSAP */}
-                        {item.link.startsWith("#") ? (
+                      return (
+                        <li key={item.id}>
 
-                          <a
-                            href={item.link}
-                            onClick={handleScroll(item.link)}
-                            className={`menu-link ${item.link === "#contact" ? "hire-me" : ""
-                              }`}
-                          >
-                            {item.title}
-                          </a>
+                          {/* If it's section link → use GSAP */}
+                          {item.link.startsWith("#") ? (
 
-                        ) : (
+                            <a
+                              href={item.link}
+                              onClick={handleScroll(item.link)}
+                              aria-current={isActive ? "true" : undefined}
+                              className={[
+                                "menu-link",
+                                item.link === "#contact" ? "hire-me" : "",
+                                isActive ? "is-active" : "",
+                              ].filter(Boolean).join(" ")}
+                            >
+                              <span className="menu-num" aria-hidden="true">{num}</span>
+                              <span className="menu-label">{item.title}</span>
+                            </a>
 
-                          <Link to={item.link} className="menu-link">
-                            {item.title}
-                          </Link>
+                          ) : (
 
-                        )}
+                            <Link to={item.link} className="menu-link">
+                              <span className="menu-num" aria-hidden="true">{num}</span>
+                              <span className="menu-label">{item.title}</span>
+                            </Link>
 
-                      </li>
-                    ))}
+                          )}
+
+                        </li>
+                      );
+                    })}
 
                   </ul>
 

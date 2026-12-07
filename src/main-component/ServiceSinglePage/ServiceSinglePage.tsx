@@ -42,7 +42,7 @@ const ServiceSinglePage: React.FC = () => {
 
                 <div className="service-image">
                   <div className="image">
-                    <img src={service.singleimage} alt={service.title} />
+                    <img src={service.singleimage} alt={service.title} decoding="async" />
                   </div>
                 </div>
 

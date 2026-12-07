@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import ListItem from "@mui/material/ListItem";
 import "./style.css";
+import Icon from "../Icon/Icon";
 
 interface MenuItem {
   id: number;
@@ -12,9 +12,10 @@ const menus: MenuItem[] = [
   { id: 1, title: "Giới thiệu", link: "#about" },
   { id: 2, title: "Kỹ năng", link: "#skills" },
   { id: 3, title: "Dự án", link: "#portfolio" },
-  { id: 4, title: "Kinh nghiệm", link: "#experience" },
-  { id: 5, title: "Dịch vụ", link: "#service" },
-  { id: 6, title: "Liên hệ", link: "#contact" },
+  { id: 4, title: "Số liệu", link: "#metrics" },
+  { id: 5, title: "Kinh nghiệm", link: "#experience" },
+  { id: 6, title: "Dịch vụ", link: "#service" },
+  { id: 7, title: "Liên hệ", link: "#contact" },
 ];
 
 const MobileMenu: React.FC = () => {
@@ -43,7 +44,7 @@ const MobileMenu: React.FC = () => {
         {/* CLOSE BUTTON */}
         <div className="menu-close">
           <div className="clox" onClick={() => setMenuState(false)}>
-            <i className="ti-close"></i>
+            <Icon name="close" />
           </div>
         </div>
 
@@ -51,7 +52,7 @@ const MobileMenu: React.FC = () => {
         <ul className="responsivemenu">
 
           {menus.map((item) => (
-            <ListItem key={item.id}>
+            <li key={item.id}>
 
               <a
                 href={item.link}
@@ -63,7 +64,7 @@ const MobileMenu: React.FC = () => {
                 {item.title}
               </a>
 
-            </ListItem>
+            </li>
           ))}
 
         </ul>

@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import ListItem from "@mui/material/ListItem";
 import { useNavigate, useLocation } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import "./style.css";
+import Icon from "../Icon/Icon";
 
 gsap.registerPlugin(ScrollToPlugin);
 
@@ -66,7 +66,7 @@ const MobileMenu2: React.FC = () => {
         {/* CLOSE */}
         <div className="menu-close">
           <div className="clox" onClick={() => setMenuState(false)}>
-            <i className="ti-close"></i>
+            <Icon name="close" />
           </div>
         </div>
 
@@ -74,7 +74,7 @@ const MobileMenu2: React.FC = () => {
         <ul className="responsivemenu">
 
           {menus.map((item) => (
-            <ListItem key={item.id}>
+            <li key={item.id}>
 
               {item.link.startsWith("#") ? (
 
@@ -100,7 +100,7 @@ const MobileMenu2: React.FC = () => {
 
               )}
 
-            </ListItem>
+            </li>
           ))}
 
         </ul>

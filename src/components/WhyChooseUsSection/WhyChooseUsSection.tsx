@@ -1,5 +1,5 @@
 import React from "react";
-import { Fade } from "react-awesome-reveal";
+import Reveal from "../Reveal/Reveal";
 import { useRef } from "react";
 import useSplitTextAnimation from "../splittextAnimation/useSplitTextAnimation";
 
@@ -8,7 +8,9 @@ import icon1 from "../../images/why-choose/icon-1.svg";
 import icon2 from "../../images/why-choose/icon-2.svg";
 import icon3 from "../../images/why-choose/icon-3.svg";
 import icon4 from "../../images/why-choose/icon-4.svg";
-import mainImage from "../../images/why-choose/image-1.jpg";
+import { sections } from "../../config/media";
+
+const mainImage = sections.approach;
 
 interface WhyItem {
   id: number;
@@ -41,8 +43,8 @@ const WhyChooseUsSection: React.FC = () => {
     {
       id: 3,
       icon: icon3,
-      title: "Dự án thực chiến",
-      highlight: "30+",
+      title: "Từ thiết kế tới deploy",
+      highlight: "Trọn vòng",
     },
     {
       id: 4,
@@ -73,8 +75,8 @@ const WhyChooseUsSection: React.FC = () => {
 
             {/* LEFT */}
             <div className="why-choose-comtent">
-              {items.filter((_, i) => i % 2 === 0).map((item, index) => (
-                <Fade key={item.id} direction="up" delay={index * 150} triggerOnce>
+              {items.filter((_, i) => i % 2 === 0).map((item) => (
+                <Reveal key={item.id}>
 
                   <div className="why-choose-card">
 
@@ -90,14 +92,14 @@ const WhyChooseUsSection: React.FC = () => {
 
                   </div>
 
-                </Fade>
+                </Reveal>
               ))}
             </div>
 
             {/* RIGHT */}
             <div className="why-choose-comtent">
-              {items.filter((_, i) => i % 2 !== 0).map((item, index) => (
-                <Fade key={item.id} direction="up" delay={index * 200} triggerOnce>
+              {items.filter((_, i) => i % 2 !== 0).map((item) => (
+                <Reveal key={item.id}>
 
                   <div className="why-choose-card">
 
@@ -121,7 +123,7 @@ const WhyChooseUsSection: React.FC = () => {
 
                   </div>
 
-                </Fade>
+                </Reveal>
               ))}
             </div>
 
@@ -129,7 +131,14 @@ const WhyChooseUsSection: React.FC = () => {
 
           {/* IMAGE */}
           <div className="why-choose-image">
-            <img src={mainImage} alt="why choose" />
+            <img
+              src={mainImage.src}
+              width={mainImage.width}
+              height={mainImage.height}
+              alt={mainImage.alt}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
 
         </div>

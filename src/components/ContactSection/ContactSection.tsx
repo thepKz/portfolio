@@ -2,7 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Fade } from "react-awesome-reveal";
+import Reveal from "../Reveal/Reveal";
 
 import arrow from "../../images/arrow-2.svg";
 
@@ -43,7 +43,7 @@ const ContactSection: React.FC = () => {
 
             <div className="container">
 
-                <Fade direction="up" delay={150} triggerOnce>
+                <Reveal>
                     <div className="wpo-contact-wrap">
 
                         <div className="wpo-contact-form-area">
@@ -163,7 +163,7 @@ const ContactSection: React.FC = () => {
                         </div>
 
                     </div>
-                </Fade>
+                </Reveal>
 
 
             </div>

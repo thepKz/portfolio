@@ -6,6 +6,7 @@ import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import logo from "../../images/logo.png";
 import arrow from "../../images/arrow-2.svg";
 import MobileMenu2 from "../MobileMenu2/MobileMenu2";
+import Icon from "../Icon/Icon";
 
 gsap.registerPlugin(ScrollToPlugin);
 
@@ -196,7 +197,7 @@ const Header2: React.FC = () => {
                 >
 
                   <button className="menu-close">
-                    <i className="ti-close"></i>
+                    <Icon name="close" />
                   </button>
 
                   <ul className="nav navbar-nav mb-2 mb-lg-0">

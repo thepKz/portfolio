@@ -52,7 +52,9 @@ h5,
 h6 {
     color: $heading-color;
     font-family: $heading-font;
-    font-weight: 700;
+    /* Anton is a single-weight family. Requesting 700 made the browser
+       synthesise a bold, which thickens and smears the letterforms. */
+    font-weight: 400;
 }
 
 ul {
@@ -72,6 +74,15 @@ a:hover {
 
 img {
     max-width: 100%;
+    /* `width`/`height` attributes are now published on every <img> so the
+       browser can reserve layout space and avoid CLS. They map to presentational
+       hints, though, and `max-width: 100%` only overrides the width half — the
+       height attribute kept winning, so every constrained image was squashed to
+       its intrinsic height at a narrower width. The four project screenshots
+       were the worst of it, distorted by 49–75%. `height: auto` restores the
+       aspect ratio while leaving the CLS reservation intact; any class-level
+       height rule is more specific and still wins. */
+    height: auto;
 }
 
 .sr-only {
@@ -334,43 +345,6 @@ img {
     }
 }
 
-/*** back to top **/
-.back-to-top {
-    background-color: transparentize($theme-primary-color, 0.2);
-    width: 45px;
-    height: 45px;
-    line-height: 45px;
-    border: 2px solid $theme-primary-color;
-    border-radius: 45px;
-    text-align: center;
-    display: none;
-    position: fixed;
-    z-index: 999;
-    right: 15px;
-    bottom: 15px;
-    @include transition-time(0.2s);
-
-    @include media-query(991px) {
-        width: 35px;
-        height: 35px;
-        line-height: 35px;
-    }
-
-    &:hover {
-        background-color: $theme-primary-color;
-    }
-}
-
-.back-to-top i {
-    font-size: 18px;
-    font-size: calc-rem-value(18);
-    color: $white;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    @include center-by-translating();
-}
-
 /** for popup image ***/
 .mfp-wrap {
     background-color: transparentize($black, 0.1);
@@ -500,15 +474,6 @@ img {
     100% {
         left: 125%;
     }
-}
-
-.wow.LefttoRight.animated {
-    animation-name: HxSkewIn;
-    animation-fill-mode: both;
-    animation-duration: 0.7s;
-    animation-timing-function: cubic-bezier(0.67, 0.04, 0.3, 0.91);
-    will-change: transform;
-    backface-visibility: hidden;
 }
 
 @keyframes marquee {

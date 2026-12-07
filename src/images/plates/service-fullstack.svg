@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 746 473" role="img" aria-labelledby="p01t p01d" preserveAspectRatio="xMidYMid meet">
+  <title id="p01t">Full-stack development — layered system plate</title>
+  <desc id="p01d">A Swiss-grid technical plate showing four stacked application layers separated by hairlines: client (React 19, TypeScript), edge (Vite, SSR), service (Node, Express) and data (MongoDB). A request path arrow descends through the layers and a ticked measure line runs down the right edge.</desc>
+
+  <rect x="0" y="0" width="746" height="473" fill="#F5F6F7"/>
+
+  <!-- 12 column modular grid: origin 40, column 39, gutter 18 -->
+  <g stroke="#D7D8DA" stroke-width="1" fill="none">
+    <path d="M40 108V424M79 108V424M97 108V424M136 108V424M154 108V424M193 108V424M211 108V424M250 108V424"/>
+    <path d="M268 108V424M307 108V424M325 108V424M364 108V424M382 108V424M421 108V424M439 108V424M478 108V424"/>
+    <path d="M496 108V424M535 108V424M553 108V424M592 108V424M610 108V424M649 108V424M667 108V424M706 108V424"/>
+  </g>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+
+    <!-- masthead -->
+    <text x="40" y="44" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SERVICE PLATE</text>
+    <text x="706" y="44" font-size="9" letter-spacing="0.08em" fill="#2B2E33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">01 / FULL-STACK</text>
+    <text x="40" y="78" font-size="23" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">FULL-STACK DEVELOPMENT</text>
+    <line x1="40" y1="94" x2="706" y2="94" stroke="#2B2E33" stroke-width="1"/>
+    <text x="40" y="128" font-size="10" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">FOUR LAYERS · ONE PIPELINE · TYPED END TO END</text>
+
+    <!-- layer stack: columns 1 through 8 -->
+    <g stroke="#2B2E33" stroke-width="1" fill="none">
+      <path d="M40 150H478M40 212H478M40 274H478M40 336H478M40 398H478"/>
+      <path d="M40 150V398M478 150V398"/>
+    </g>
+
+    <g fill="#2B2E33">
+      <rect x="452" y="171" width="7" height="7"/>
+      <rect x="452" y="233" width="7" height="7"/>
+      <rect x="452" y="295" width="7" height="7"/>
+      <rect x="452" y="357" width="7" height="7"/>
+    </g>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" letter-spacing="0.08em" fill="#6D7177">
+      <text x="56" y="176">01</text>
+      <text x="56" y="238">02</text>
+      <text x="56" y="300">03</text>
+      <text x="56" y="362">04</text>
+    </g>
+
+    <g font-size="16" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">
+      <text x="106" y="180">CLIENT</text>
+      <text x="106" y="242">EDGE</text>
+      <text x="106" y="304">SERVICE</text>
+      <text x="106" y="366">DATA</text>
+    </g>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.08em" fill="#6D7177">
+      <text x="106" y="198">REACT 19 · TYPESCRIPT</text>
+      <text x="106" y="260">VITE · SSR</text>
+      <text x="106" y="322">NODE · EXPRESS</text>
+      <text x="106" y="384">MONGODB</text>
+    </g>
+
+    <!-- request path: orthogonal, column 9 -->
+    <g stroke="#D7D8DA" stroke-width="1">
+      <path d="M478 181H515M478 243H515M478 305H515M478 367H515" fill="none"/>
+    </g>
+    <line x1="515" y1="150" x2="515" y2="390" stroke="#2B2E33" stroke-width="1"/>
+    <polygon points="515,400 510,388 520,388" fill="#2B2E33"/>
+    <text x="529" y="150" font-size="9" letter-spacing="0.08em" fill="#6D7177" transform="rotate(90 529 150)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">REQUEST PATH</text>
+
+    <!-- scope block: columns 10 to 11 -->
+    <line x1="553" y1="150" x2="649" y2="150" stroke="#2B2E33" stroke-width="1"/>
+    <text x="553" y="168" font-size="11" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">SCOPE</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.08em" fill="#6D7177">
+      <text x="553" y="192">TYPED END</text>
+      <text x="553" y="206">TO END</text>
+      <text x="553" y="230">API CONTRACTS</text>
+      <text x="553" y="254">CI/CD PIPELINE</text>
+      <text x="553" y="278">OBSERVABILITY</text>
+    </g>
+
+    <line x1="553" y1="306" x2="649" y2="306" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="553" y="324" font-size="11" font-weight="700" letter-spacing="0.08em" fill="#2B2E33">HANDOFF</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.08em" fill="#6D7177">
+      <text x="553" y="348">REPO · DOCS</text>
+      <text x="553" y="372">RUNBOOK</text>
+    </g>
+
+    <!-- measure line, right edge -->
+    <line x1="706" y1="150" x2="706" y2="398" stroke="#2B2E33" stroke-width="1"/>
+    <g stroke="#6D7177" stroke-width="1" fill="none">
+      <path d="M706 165H700M706 181H700M706 196H700M706 227H700M706 243H700M706 258H700"/>
+      <path d="M706 289H700M706 305H700M706 320H700M706 351H700M706 367H700M706 382H700"/>
+    </g>
+    <g stroke="#2B2E33" stroke-width="1" fill="none">
+      <path d="M706 150H692M706 212H692M706 274H692M706 336H692M706 398H692"/>
+    </g>
+
+    <!-- footer -->
+    <line x1="40" y1="424" x2="706" y2="424" stroke="#D7D8DA" stroke-width="1"/>
+    <text x="40" y="444" font-size="9" letter-spacing="0.08em" fill="#6D7177" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">CLIENT → EDGE → SERVICE → DATA</text>
+    <text x="706" y="444" font-size="9" letter-spacing="0.08em" fill="#6D7177" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SYSTEM PLATE</text>
+  </g>
+</svg>

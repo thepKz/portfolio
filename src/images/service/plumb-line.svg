@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 760" role="img" aria-labelledby="plumbTitle plumbDesc" fill="none">
+  <title id="plumbTitle">Dây dọi</title>
+  <desc id="plumbDesc">Một quả dọi treo trên dây, có vạch chia — dụng cụ xác định phương thẳng đứng.</desc>
+
+  <!-- Anchor: the line has to hang from something. A rule, like every other
+       datum on the sheet. -->
+  <path d="M24 0.5H72" stroke="#6D7177" stroke-width="1"/>
+
+  <!-- The cord. -->
+  <path d="M48 1V494" stroke="#D7D8DA" stroke-width="1"/>
+
+  <!-- Graduation ticks. Left side only, so the cord itself stays the datum
+       and the scale reads as annotation rather than decoration. -->
+  <g stroke="#6D7177" stroke-width="1">
+    <path d="M34 70.5H48"/>
+    <path d="M40 130.5H48"/>
+    <path d="M40 190.5H48"/>
+    <path d="M34 250.5H48"/>
+    <path d="M40 310.5H48"/>
+    <path d="M40 370.5H48"/>
+    <path d="M34 430.5H48"/>
+  </g>
+
+  <!-- Collar. -->
+  <path d="M41 494H55V510H41z" fill="#6D7177"/>
+
+  <!-- The bob, split down its own axis: the two halves carry different values
+       so the form reads solid without a gradient or a shadow. -->
+  <path d="M48 510 L31 560 L31 592 L48 748 Z" fill="#6D7177"/>
+  <path d="M48 510 L65 560 L65 592 L48 748 Z" fill="#D7D8DA"/>
+  <path d="M48 510 L31 560 L31 592 L48 748 L65 592 L65 560 Z" stroke="#F5F6F7" stroke-width="1"/>
+
+  <!-- Axis: the whole point of the instrument. -->
+  <path d="M48 510V748" stroke="#1B1B1B" stroke-width="1"/>
+</svg>

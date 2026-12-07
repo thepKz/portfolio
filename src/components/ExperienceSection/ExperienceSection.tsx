@@ -1,5 +1,5 @@
 import React from "react";
-import { Fade } from "react-awesome-reveal";
+import Reveal from "../Reveal/Reveal";
 
 import { experiences } from "../../api/resume";
 
@@ -15,8 +15,8 @@ const ExperienceSection: React.FC = () => {
 
         {/* TIMELINE */}
         <div className="resume-timeline">
-          {experiences.map((exp, index) => (
-            <Fade key={exp.id} direction="up" delay={index * 100} triggerOnce>
+          {experiences.map((exp) => (
+            <Reveal key={exp.id}>
               <div className="timeline-item">
                 <div className="timeline-head">
                   <h3>{exp.company}</h3>
@@ -29,7 +29,7 @@ const ExperienceSection: React.FC = () => {
                   ))}
                 </ul>
               </div>
-            </Fade>
+            </Reveal>
           ))}
         </div>
 
