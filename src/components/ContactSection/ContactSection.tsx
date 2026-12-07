@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -6,15 +6,18 @@ import Reveal from "../Reveal/Reveal";
 
 import arrow from "../../images/arrow-2.svg";
 
-/* VALIDATION */
+/* VALIDATION (máy chủ kiểm lại y như vậy ở server/lien-he.mjs) */
 const schema = z.object({
-    name: z.string().min(2, "Vui lòng nhập họ tên"),
-    email: z.string().email("Email không hợp lệ"),
-    phone: z.string().min(6, "Vui lòng nhập số điện thoại"),
-    note: z.string().min(5, "Nội dung cần ít nhất 5 ký tự"),
+    name: z.string().trim().min(2, "Vui lòng nhập họ tên").max(80, "Họ tên quá dài"),
+    email: z.string().trim().email("Email không hợp lệ").max(120, "Email quá dài"),
+    phone: z.string().trim().regex(/^[0-9+().\s-]{6,30}$/, "Vui lòng nhập số điện thoại"),
+    note: z.string().trim().min(5, "Nội dung cần ít nhất 5 ký tự").max(4000, "Nội dung tối đa 4000 ký tự"),
+    // Ô bẫy: người thật không thấy, máy gửi tự động hay điền vào.
+    website: z.string().optional(),
 });
 
 type FormData = z.infer<typeof schema>;
+type TrangThai = { kieu: "cho" } | { kieu: "da-gui" } | { kieu: "loi"; loi: string };
 
 const ContactSection: React.FC = () => {
 
@@ -27,16 +30,29 @@ const ContactSection: React.FC = () => {
         resolver: zodResolver(schema)
     });
 
+    const [trangThai, setTrangThai] = useState<TrangThai>({ kieu: "cho" });
+
     const onSubmit = async (data: FormData) => {
-        console.log(data);
-
-        // simulate API
-        await new Promise((res) => setTimeout(res, 1200));
-
-        alert("Cảm ơn bạn! Tôi sẽ phản hồi sớm nhất.");
-
-        reset();
+        setTrangThai({ kieu: "cho" });
+        try {
+            const res = await fetch("/api/lien-he", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify(data),
+            });
+            const kq = await res.json().catch(() => null);
+            if (!res.ok || !kq?.ok) {
+                setTrangThai({ kieu: "loi", loi: kq?.loi || "Chưa gửi được. Vui lòng thử lại." });
+                return;
+            }
+            setTrangThai({ kieu: "da-gui" });
+            reset();
+        } catch {
+            setTrangThai({ kieu: "loi", loi: "Không kết nối được. Kiểm tra mạng rồi thử lại." });
+        }
     };
+
+    const kieu = isSubmitting ? "dang-gui" : trangThai.kieu;
 
     return (
         <section className="wpo-contact-section" id="contact">
@@ -67,7 +83,14 @@ const ContactSection: React.FC = () => {
                                 onSubmit={handleSubmit(onSubmit)}
                                 className="contact-validation-active"
                                 id="contact-form-main"
+                                aria-busy={isSubmitting}
+                                noValidate
                             >
+
+                                <div className="hp-field" aria-hidden="true">
+                                    <label htmlFor="lh-website">Trang web</label>
+                                    <input id="lh-website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+                                </div>
 
                                 <div className="row">
 
@@ -77,6 +100,9 @@ const ContactSection: React.FC = () => {
                                             <input
                                                 {...register("name")}
                                                 className="form-control"
+                                                autoComplete="name"
+                                                aria-label="Họ và tên"
+                                                aria-invalid={Boolean(errors.name)}
                                                 placeholder="Họ và tên *"
                                             />
                                             {errors.name && (
@@ -90,7 +116,11 @@ const ContactSection: React.FC = () => {
                                         <div className="input-item">
                                             <input
                                                 {...register("email")}
+                                                type="email"
                                                 className="form-control"
+                                                autoComplete="email"
+                                                aria-label="Email"
+                                                aria-invalid={Boolean(errors.email)}
                                                 placeholder="Email *"
                                             />
                                             {errors.email && (
@@ -104,7 +134,11 @@ const ContactSection: React.FC = () => {
                                         <div className="input-item">
                                             <input
                                                 {...register("phone")}
+                                                type="tel"
                                                 className="form-control"
+                                                autoComplete="tel"
+                                                aria-label="Số điện thoại"
+                                                aria-invalid={Boolean(errors.phone)}
                                                 placeholder="Số điện thoại *"
                                             />
                                             {errors.phone && (
@@ -119,6 +153,8 @@ const ContactSection: React.FC = () => {
                                             <textarea
                                                 {...register("note")}
                                                 className="form-control"
+                                                aria-label="Nội dung"
+                                                aria-invalid={Boolean(errors.note)}
                                                 placeholder="Nội dung dự án của bạn *"
                                             />
                                             {errors.note && (
@@ -141,15 +177,19 @@ const ContactSection: React.FC = () => {
                                                 </i>
 
                                                 <i className="link-text">
-                                                    <span>{isSubmitting ? "Đang gửi..." : "Gửi"}</span>
-                                                    <span>{isSubmitting ? "Vui lòng chờ" : "liên hệ"}</span>
+                                                    <span>{isSubmitting ? "Đang gửi" : "Gửi"}</span>
+                                                    <span>{isSubmitting ? "Vui lòng chờ" : "Liên hệ"}</span>
                                                 </i>
                                             </button>
 
                                             <div className="submit-side-text">
+                                                <div className={`form-status form-status--${kieu}`} role="status" aria-live="polite">
+                                                    {kieu === "dang-gui" && "Đang gửi thông tin của bạn"}
+                                                    {kieu === "da-gui" && "Đã gửi. Tôi sẽ trả lời qua email sớm nhất."}
+                                                    {trangThai.kieu === "loi" && !isSubmitting && trangThai.loi}
+                                                </div>
                                                 <p>
-                                                    Khi gửi form này, bạn đồng ý với Chính sách bảo mật.
-                                                    Thông tin cá nhân của bạn luôn được bảo vệ.
+                                                    Thông tin chỉ dùng để tôi liên hệ lại với bạn.
                                                 </p>
                                             </div>
 

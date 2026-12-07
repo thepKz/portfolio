@@ -140,6 +140,36 @@ export const projects = {
     a: asset(caseHall, 634, 562, "Jang Wonyoung Gallery — chi tiết bố cục"),
     b: asset(caseParts, 634, 562, "Jang Wonyoung Gallery — chi tiết lưới ảnh"),
   },
+  /* Dự án ở ICS và Minte: chưa có ảnh chụp được phép công khai, nên dùng
+     ảnh minh hoạ chung của trang. Có ảnh thật thì thay đúng dòng ở đây. */
+  "khuyen-nong-so": {
+    cover: asset(journalGrid, 1302, 720, "Ruộng lúa xếp hàng nhìn từ trên cao, ảnh minh hoạ"),
+    plate: asset(plateMobile, 746, 473, "Sơ đồ ứng dụng web và di động"),
+    wide: asset(journalPlatform, 640, 650, "Ảnh minh hoạ"),
+    a: asset(journalRows, 640, 650, "Ảnh minh hoạ"),
+    b: asset(journalTools, 640, 650, "Ảnh minh hoạ"),
+  },
+  "digital-twin": {
+    cover: asset(caseWideTower, 1294, 721, "Toà nhà cao tầng, ảnh minh hoạ"),
+    plate: asset(plateMicroservices, 746, 473, "Sơ đồ các khối dịch vụ"),
+    wide: asset(caseWideSkyline, 1294, 721, "Ảnh minh hoạ"),
+    a: asset(caseTruss, 634, 562, "Ảnh minh hoạ"),
+    b: asset(caseCables, 634, 562, "Ảnh minh hoạ"),
+  },
+  minte: {
+    cover: asset(journalParts, 640, 650, "Linh kiện xếp theo lưới, ảnh minh hoạ"),
+    plate: asset(plateAnalysis, 746, 473, "Sơ đồ quy trình"),
+    wide: asset(caseWideFlow, 1294, 721, "Ảnh minh hoạ"),
+    a: asset(caseParts, 634, 562, "Ảnh minh hoạ"),
+    b: asset(caseHall, 634, 562, "Ảnh minh hoạ"),
+  },
+  "ics-website": {
+    cover: asset(caseWideSkyline, 1294, 721, "Đường chân trời thành phố, ảnh minh hoạ"),
+    plate: asset(plateFullstack, 746, 473, "Sơ đồ tầng kiến trúc web"),
+    wide: asset(caseWideTower, 1294, 721, "Ảnh minh hoạ"),
+    a: asset(caseFacade, 634, 562, "Ảnh minh hoạ"),
+    b: asset(caseFins, 634, 562, "Ảnh minh hoạ"),
+  },
 } as const;
 
 /**

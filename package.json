@@ -8,13 +8,18 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "node --env-file-if-exists=.env server/index.mjs",
+    "build:server": "esbuild server/index.mjs --bundle --platform=node --target=node20 --format=esm --outfile=dist-server/server.mjs \"--banner:js=import{createRequire}from'node:module';const require=createRequire(import.meta.url);\"",
+    "build:all": "npm run build && npm run build:server",
+    "test:server": "node --test server/lien-he.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
     "bootstrap": "^5.3.8",
     "gsap": "^3.14.2",
     "lenis": "^1.3.17",
+    "nodemailer": "^6.10.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-hook-form": "^7.71.2",

@@ -27,7 +27,7 @@ const FaqSection: React.FC = () => {
       id: 2,
       question: "Bạn nhận làm những loại dự án nào?",
       answer:
-        "Tôi nhận phát triển web full-stack, backend/microservices, app mobile (Flutter) và hỗ trợ phân tích nghiệp vụ (BA).",
+        "Tôi nhận web full-stack, backend và microservices, app Flutter, hệ thống có bản đồ số, trang 3D, và phân tích nghiệp vụ.",
     },
     {
       id: 3,
@@ -39,7 +39,7 @@ const FaqSection: React.FC = () => {
       id: 4,
       question: "Stack công nghệ chính của bạn là gì?",
       answer:
-        "React/Next.js, Node.js, Spring Boot, Flutter, cùng MongoDB/MySQL, Docker và CI/CD qua GitHub Actions.",
+        "React và Next.js, Node.js và NestJS, Spring Boot, Flutter, PostgreSQL có PostGIS, MongoDB, Three.js cho 3D, Docker và CI/CD qua GitHub Actions.",
     },
     {
       id: 5,
@@ -51,7 +51,7 @@ const FaqSection: React.FC = () => {
       id: 6,
       question: "Bạn đã làm qua bao nhiêu dự án?",
       answer:
-        "Bạn có thể xem chi tiết bốn dự án tiêu biểu ở mục Dự án: một nền tảng thú y full-stack, một hệ thống thiện nguyện microservices, một website eSports quy mô lớn và một trang nội dung cá nhân. Tôi đã làm cả vai trò solo lẫn dẫn dắt nhóm bốn người.",
+        "Mục Dự án có tám dự án tiêu biểu: hệ thống khuyến nông số, bản sao số toà nhà, bàn điều phối trợ lý AI, website doanh nghiệp, hệ thống thiện nguyện microservices, nền tảng thú y, website eSports và một trang ảnh cá nhân. Tôi đã làm cả một mình lẫn dẫn dắt nhóm bốn người.",
     },
   ];
 

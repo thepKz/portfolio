@@ -1,73 +1,31 @@
-# React + TypeScript + Vite
+# Portfolio thepKz (minthep.com)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Trang giới thiệu của Mai Tấn Thép. React, Vite, GSAP. Form liên hệ gửi thư thật qua SMTP.
 
-Currently, two official plugins are available:
+## Chạy ở máy
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci
+cp .env.example .env      # rồi tự điền SMTP_HOST, MAIL_TO, SMTP_USER, SMTP_PASS
+npm start                 # máy chủ gửi thư, mặc định cổng 8080
+npm run dev               # trang, gọi /api qua máy chủ trên (API_PORT nếu đổi cổng)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Chưa điền SMTP thì trang vẫn chạy, form báo chưa cài hộp thư.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Lệnh
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+| Lệnh | Làm gì |
+| --- | --- |
+| `npm run dev` | Chạy trang để sửa |
+| `npm start` | Chạy máy chủ nhỏ: gửi thư và phục vụ `dist` |
+| `npm run build:all` | Dựng trang vào `dist` và máy chủ một tệp vào `dist-server` |
+| `npm run test:server` | Kiểm phần nhận form |
+
+## Đưa lên VPS
+
+Xem [docs/TRIEN-KHAI-VPS.md](docs/TRIEN-KHAI-VPS.md): dựng ở máy, chép lên, Caddy https phía trước.
+
+## Biến môi trường
+
+Liệt kê trong [.env.example](.env.example). Không commit `.env`.

@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Bí mật SMTP và bản dựng máy chủ
+.env
+.env.*
+!.env.example
+dist-server

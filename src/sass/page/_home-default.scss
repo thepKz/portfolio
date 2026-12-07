@@ -1802,3 +1802,37 @@
         padding-top: 30px;
     }
 }
+
+/* Form liên hệ: ô bẫy ẩn khỏi người thật, và dòng trạng thái gửi */
+#contact-form-main .hp-field {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.wpo-contact-section .form-status {
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 600;
+    max-width: 320px;
+    margin-bottom: 8px;
+    min-height: 21px;
+
+    &--dang-gui { color: #2B2E33; }
+    &--da-gui { color: #1E7A3C; }
+    &--loi { color: #B3261E; }
+}
+
+/* Điện thoại: dòng trạng thái lên trên nút gửi để thấy ngay sau khi bấm */
+@media (max-width: 767px) {
+    .wpo-contact-section #contact-form-main .submit-area {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 12px;
+
+        .submit-side-text { padding-top: 0; }
+    }
+}

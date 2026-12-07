@@ -17,9 +17,10 @@ const AboutSection: React.FC = () => {
 
             <div className="about-text-color">
               <h2>
-                Tôi là kỹ sư phần mềm full-stack, tự thiết kế, xây dựng và ship
-                sản phẩm thật — từ web, microservices tới mobile — và dẫn dắt
-                nhóm bốn người đưa dự án lên production.
+                Tôi là kỹ sư phần mềm full-stack. Tôi đã xây hệ thống khuyến
+                nông số có bản đồ và app chạy khi mất mạng, bản sao số 3D của
+                một toà nhà, và một bàn điều phối trợ lý AI. Tôi làm từ phân
+                tích yêu cầu tới lúc sản phẩm chạy thật.
               </h2>
             </div>
 

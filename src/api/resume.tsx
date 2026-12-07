@@ -23,17 +23,20 @@ export const skillGroups: SkillGroup[] = [
       "Next.js",
       "Node.js",
       "Express.js",
+      "NestJS",
       "Spring Boot",
       "ASP.NET",
       "Flutter",
       "Redux",
+      "Three.js",
+      "MapLibre",
       "TailwindCSS",
     ],
   },
   {
     id: 3,
     label: "Database & Cloud",
-    items: ["MongoDB", "MySQL", "SQL Server", "Firebase", "Redis", "Cloudinary CDN"],
+    items: ["PostgreSQL + PostGIS", "MongoDB", "MySQL", "SQL Server", "Firebase", "Redis", "Cloudinary CDN"],
   },
   {
     id: 4,
@@ -69,6 +72,17 @@ export interface ExperienceItem {
 }
 
 export const experiences: ExperienceItem[] = [
+  {
+    id: 3,
+    company: "ICS",
+    position: "Kỹ sư phần mềm",
+    duration: "2026 – nay",
+    points: [
+      "Làm chính web quản trị và app Flutter của hệ thống khuyến nông số cho Đề án 1 triệu héc‑ta lúa, cùng nhóm xây backend NestJS trên PostgreSQL có PostGIS.",
+      "Làm lớp hiển thị 3D và điều khiển thiết bị thật cho bản sao số (digital twin) của toà nhà công ty.",
+      "Dựng website năng lực của công ty, gồm các trang Data Audit, Digital Twin, Data Quality và Pentest.",
+    ],
+  },
   {
     id: 1,
     company: "FPT Software",
