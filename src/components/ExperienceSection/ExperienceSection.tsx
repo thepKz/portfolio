@@ -20,7 +20,7 @@ const ExperienceSection: React.FC = () => {
               <div className="timeline-item">
                 <div className="timeline-head">
                   <h3>{exp.company}</h3>
-                  <span className="timeline-date">{exp.duration}</span>
+                  {exp.duration && <span className="timeline-date">{exp.duration}</span>}
                 </div>
                 <h4>{exp.position}</h4>
                 <ul>

@@ -49,6 +49,26 @@ const noiDung: NoiDung[] = [
     col: "col-lg-4 col-md-6 col-12",
   },
   {
+    title: "VR360",
+    slug: "vr360",
+    category: "3D · Trải nghiệm",
+    des1: "Tham quan không gian thật ngay trên trình duyệt.",
+    description:
+      "Xây dựng trải nghiệm VR360: người xem xoay quanh và đi qua không gian thật ngay trên trình duyệt, trên cả máy tính và điện thoại, không cần cài thêm phần mềm.",
+    stack: ["Three.js", "WebGL", "React", "TypeScript"],
+    col: "col-lg-4 col-md-6 col-12",
+  },
+  {
+    title: "Data Audit",
+    slug: "data-audit",
+    category: "Dữ liệu · Kiểm toán",
+    des1: "Rà soát chất lượng và an toàn dữ liệu của tổ chức.",
+    description:
+      "Xây dựng giải pháp Data Audit: rà soát dữ liệu đang có của tổ chức để thấy chỗ thiếu, chỗ sai và chỗ chưa an toàn, rồi lập báo cáo kèm đề xuất xử lý. Phần giới thiệu sản phẩm nằm trên website của công ty do tôi dựng.",
+    stack: ["Next.js", "PostgreSQL", "Python"],
+    col: "col-lg-8 col-md-6 col-12",
+  },
+  {
     title: "Minte",
     slug: "minte",
     category: "AI Agent · Solo",

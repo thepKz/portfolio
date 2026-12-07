@@ -51,7 +51,7 @@ const FaqSection: React.FC = () => {
       id: 6,
       question: "Bạn đã làm qua bao nhiêu dự án?",
       answer:
-        "Mục Dự án có tám dự án tiêu biểu: hệ thống khuyến nông số, bản sao số toà nhà, bàn điều phối trợ lý AI, website doanh nghiệp, hệ thống thiện nguyện microservices, nền tảng thú y, website eSports và một trang ảnh cá nhân. Tôi đã làm cả một mình lẫn dẫn dắt nhóm bốn người.",
+        "Mục Dự án có mười dự án tiêu biểu: hệ thống khuyến nông số, bản sao số toà nhà, VR360, Data Audit, bàn điều phối trợ lý AI, website doanh nghiệp, hệ thống thiện nguyện microservices, nền tảng thú y, website eSports và một trang ảnh cá nhân. Tôi đã làm cả một mình lẫn dẫn dắt nhóm bốn người.",
     },
   ];
 

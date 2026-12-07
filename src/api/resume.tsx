@@ -74,9 +74,9 @@ export interface ExperienceItem {
 export const experiences: ExperienceItem[] = [
   {
     id: 3,
-    company: "ICS",
-    position: "Kỹ sư phần mềm",
-    duration: "2026 – nay",
+    company: "Kỹ sư phần mềm",
+    position: "Dự án doanh nghiệp",
+    duration: "",
     points: [
       "Làm chính web quản trị và app Flutter của hệ thống khuyến nông số cho Đề án 1 triệu héc‑ta lúa, cùng nhóm xây backend NestJS trên PostgreSQL có PostGIS.",
       "Làm lớp hiển thị 3D và điều khiển thiết bị thật cho bản sao số (digital twin) của toà nhà công ty.",
